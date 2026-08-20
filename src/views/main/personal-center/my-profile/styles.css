@@ -1,0 +1,237 @@
+/* Avatar Upload Styles */
+.avatar-upload-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.avatar-upload-container {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar-upload {
+  width: 180px !important;
+  height: 180px !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid var(--ant-color-primary) !important;
+  background: var(--ant-color-primary-bg);
+  padding: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    0 8px 24px var(--ant-color-primary-bg-hover),
+    0 0 0 0 var(--ant-color-primary-border);
+  animation: pulse-shadow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-shadow {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 24px var(--ant-color-primary-bg-hover),
+      0 0 0 0 var(--ant-color-primary-border);
+    border-color: var(--ant-color-primary);
+  }
+
+  50% {
+    box-shadow:
+      0 12px 32px var(--ant-color-primary-border-hover),
+      0 0 0 8px var(--ant-color-primary-bg);
+    border-color: var(--ant-color-primary-hover);
+  }
+}
+
+.avatar-upload:hover {
+  transform: scale(1.05);
+  border-color: var(--ant-color-primary-hover) !important;
+  box-shadow:
+    0 16px 48px var(--ant-color-primary-border-hover),
+    0 0 0 12px var(--ant-color-primary-bg);
+}
+
+.avatar-upload::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  background: conic-gradient(
+    from 0deg,
+    var(--ant-color-primary),
+    var(--ant-color-primary-hover),
+    var(--ant-color-primary-active),
+    var(--ant-color-primary-hover),
+    var(--ant-color-primary)
+  );
+  border-radius: 50%;
+  z-index: -1;
+  animation: gradient-rotate 4s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.avatar-upload:hover::before {
+  opacity: 0.6;
+}
+
+@keyframes gradient-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.avatar-upload .ant-upload {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  background: white;
+}
+
+.avatar-upload img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+  transition: all 0.4s ease;
+}
+
+.avatar-upload:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.05);
+}
+
+/* Upload overlay */
+.avatar-upload::after {
+  content: '📷';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-upload:hover::after {
+  opacity: 1;
+}
+
+/* Avatar badge */
+.avatar-badge {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 36px;
+  height: 36px;
+  background: var(--ant-color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 11;
+  border: 2px solid white;
+}
+
+.avatar-badge:hover {
+  background: var(--ant-color-primary-hover);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Card Styles */
+.profile-form-card {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.profile-form-card:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 768px) {
+  .avatar-upload {
+    width: 140px !important;
+    height: 140px !important;
+  }
+
+  .avatar-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .profile-form-card {
+    padding: 25px;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .profile-actions .ant-btn {
+    width: 100%;
+  }
+}
+
+/* Loading State */
+.profile-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  border-radius: 16px;
+}
+
+/* Animation for form appearance */
+.profile-form-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes input-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 3px var(--ant-color-primary-bg-hover);
+  }
+
+  50% {
+    box-shadow: 0 0 0 3px var(--ant-color-primary-bg);
+  }
+}

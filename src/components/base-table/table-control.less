@@ -1,0 +1,367 @@
+.table-control {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &.table-control-fullscreen {
+    width: 100vw;
+    height: 100vh;
+    background: var(--ant-color-bg-container);
+    padding: 12px;
+
+    .ant-table-wrapper,
+    .ant-spin-nested-loading,
+    .ant-spin-container,
+    .ant-table,
+    .ant-table-container {
+      height: 100%;
+    }
+
+    .ant-table-body {
+      max-height: calc(100vh - 160px) !important;
+    }
+  }
+
+  .ant-table-wrapper,
+  .ant-spin-nested-loading,
+  .ant-spin-container,
+  .ant-table-container {
+    height: 100%;
+  }
+
+  .ant-spin-container {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .ant-table {
+      flex: 1;
+      overflow: hidden;
+      border-bottom: 1px solid var(--ant-color-border-secondary);
+
+      // Compact default density for all tables
+      .ant-table-thead > tr > th {
+        font-weight: 600;
+        font-size: 13px;
+        line-height: 1.25;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        white-space: nowrap;
+        word-break: keep-all;
+        overflow-wrap: normal;
+      }
+
+      .ant-table-tbody > tr > td {
+        font-size: 13px;
+        line-height: 1.35;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        white-space: nowrap;
+        word-break: keep-all;
+        overflow-wrap: normal;
+      }
+
+      // Chỉ cột bật ellipsis mới cắt chữ bằng "..."
+      .ant-table-tbody > tr > .ant-table-cell-ellipsis {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .ant-table-column-title {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .ant-table-container {
+        display: flex;
+        flex-direction: column;
+
+        .ant-table-body {
+          flex: 1;
+
+          table {
+            height: 100%;
+          }
+
+          // .ant-table-row {
+          //   height: auto;
+          // }
+        }
+      }
+    }
+
+    .ant-pagination {
+      padding: 0 10px;
+    }
+  }
+
+  // Resize handle styles
+  .column-resize-handle {
+    user-select: none;
+    transition: all 0.2s ease;
+    touch-action: none;
+
+    &:hover {
+      background-color: rgba(22, 119, 255, 0.1);
+
+      .anticon {
+        color: var(--ant-color-primary) !important;
+        opacity: 1 !important;
+        transform: scale(1.1);
+      }
+    }
+
+    &:active {
+      background-color: rgba(22, 119, 255, 0.2);
+
+      .anticon {
+        color: var(--ant-color-primary) !important;
+        opacity: 1 !important;
+      }
+    }
+
+    // Tăng vùng click để dễ ấn hơn - mở rộng vùng clickable
+    &::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: -2px;
+      bottom: -2px;
+      z-index: -1;
+    }
+  }
+
+  // Đảm bảo resize handle hiển thị đúng trong table header
+  .ant-table-thead > tr > th {
+    position: relative;
+    overflow: visible;
+
+    // Đảm bảo resize handle không bị ẩn
+    &:last-child {
+      .column-resize-handle {
+        right: -4px;
+      }
+    }
+  }
+
+  // Khi đang resize, thêm class để style
+  body.resizing {
+    cursor: col-resize !important;
+    user-select: none !important;
+
+    * {
+      cursor: col-resize !important;
+    }
+  }
+
+  // Drag handle styles - icon luôn hiện, chỉ highlight khi hover vào icon
+  .column-drag-handle {
+    user-select: none;
+    transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    // Khi hover vào chính icon drag handle, highlight
+    &:hover {
+      opacity: 1 !important;
+      color: var(--ant-color-primary) !important;
+      transform: scale(1.05);
+    }
+  }
+
+  // Animation khi đang drag column - ẩn hoàn toàn header khi đang drag
+  .dragging-column,
+  [data-dragging='true'] {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease !important;
+  }
+
+  // Khi drag kết thúc, hiển thị lại với animation mượt
+  [data-dragging='false'] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  // Làm mờ các cột khác khi đang drag
+  .other-dragging {
+    opacity: 0.5 !important;
+    transition: opacity 0.2s ease;
+  }
+
+  // Highlight cột đang được drag over (vị trí drop)
+  .drag-over-column,
+  [data-drag-over='true'] {
+    position: relative;
+    z-index: 999;
+
+    // Drop indicator - đường thẳng để show vị trí drop
+    .drop-indicator {
+      position: absolute;
+      left: -2px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--ant-color-primary);
+      border-radius: 2px;
+      box-shadow: 0 0 8px var(--ant-color-primary-hover);
+      z-index: 1001;
+      animation: dropIndicatorPulse 1.5s ease-in-out infinite;
+    }
+
+    // Highlight background cho cột đang drag over
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--ant-color-primary-bg);
+      border: 1px dashed var(--ant-color-primary-border);
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.2s ease, background 0.2s ease, border 0.2s ease;
+    }
+  }
+
+  // Reset animation khi không còn drag over - đảm bảo animation dừng ngay lập tức
+  [data-drag-over='false'],
+  .ant-table-thead > tr > th:not(.drag-over-column):not([data-drag-over='true']) {
+    .drop-indicator {
+      animation: none !important;
+      opacity: 0 !important;
+      display: none !important;
+      transition: none !important;
+    }
+
+    &::before {
+      opacity: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      transition: opacity 0.15s ease, background 0.15s ease, border 0.15s ease !important;
+    }
+  }
+
+  // Đảm bảo chỉ có cột đang drag over mới có animation
+  .drag-over-column[data-drag-over='true'],
+  [data-drag-over='true'] {
+    .drop-indicator {
+      display: block !important;
+      animation: dropIndicatorPulse 1.5s ease-in-out infinite !important;
+    }
+  }
+
+  // Animation cho drop indicator
+  @keyframes dropIndicatorPulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scaleY(0.95);
+    }
+  }
+
+  // Cải thiện animation cho table header khi drag
+  .ant-table-thead > tr > th {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+      visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity, visibility;
+    backface-visibility: hidden;
+    position: relative;
+
+    // Reset transform về 0 cho tất cả các cột
+    > div {
+      transform: translate3d(0, 0, 0) !important;
+    }
+
+    // Khi drag kết thúc, hiển thị lại với animation mượt
+    > div[data-dragging='false'] {
+      opacity: 1 !important;
+      visibility: visible !important;
+      transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    // Reset animations khi không còn drag over
+    &:not([data-drag-over='true']):not(.drag-over-column) {
+      .drop-indicator {
+        animation: none !important;
+        opacity: 0 !important;
+        display: none !important;
+      }
+
+      &::before {
+        opacity: 0 !important;
+        background: transparent !important;
+        border: none !important;
+      }
+    }
+  }
+
+  // Smooth transition cho toàn bộ table khi columns thay đổi
+  .ant-table {
+    .ant-table-thead > tr > th {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .ant-table-tbody > tr > td {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  // Khi đang drag, highlight header cell chứa element đang drag
+  .ant-table-thead > tr > th {
+    [data-dragging='true'] {
+      ~ * {
+        transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+  }
+
+  // Drag overlay - cột đang drag hiển thị theo con trỏ
+  .drag-overlay-column {
+    background: var(--ant-color-bg-elevated);
+    border: 2px solid var(--ant-color-primary);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(22, 119, 255, 0.1);
+    padding: 8px 12px;
+    min-width: 120px;
+    transform: rotate(-2deg);
+    opacity: 0.95;
+    pointer-events: none;
+    user-select: none;
+
+    .drag-overlay-content {
+      display: flex;
+      align-items: center;
+      font-weight: 500;
+      color: var(--ant-color-primary);
+      white-space: nowrap;
+    }
+  }
+
+  // Styling cho cột setting
+  .table-setting-column {
+    .ant-table-thead > tr > th {
+      padding: 8px 4px !important;
+      text-align: center !important;
+    }
+
+    .ant-table-tbody > tr > td {
+      padding: 8px 4px !important;
+      text-align: center !important;
+    }
+  }
+}

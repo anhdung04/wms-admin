@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+build/
+coverage/
+analyzer/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.history/*
+
+# logs / locks (tuỳ chọn)
+npm-debug.log*
+yarn-error.log*
+package-lock.json
