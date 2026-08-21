@@ -12,14 +12,14 @@ import { persist } from 'zustand/middleware';
 export const DEFAULT_PREFERENCES = {
   /* ================== General ================== */
   watermark: false,
-  watermarkContent: 'react-antd-admin',
+  watermarkContent: 'WMS Admin',
   enableBackTopButton: true,
   pageLayout: 'layout-right',
   enableBackendAccess: false,
   enableFrontendAceess: true,
   language: 'vi-VN',
   enableDynamicTitle: true,
-  enableCheckUpdates: true,
+  enableCheckUpdates: false,
   checkUpdatesInterval: 1,
 
   /* ================== Theme ================== */
@@ -61,9 +61,9 @@ export const DEFAULT_PREFERENCES = {
   /* ================== Footer ================== */
   enableFooter: true,
   fixedFooter: true,
-  companyName: 'LongX30',
-  companyWebsite: 'https://github.com/x302502',
-  copyrightDate: '2025',
+  companyName: 'WMS Admin',
+  companyWebsite: '',
+  copyrightDate: '2026',
   ICPNumber: '',
   ICPLink: '',
 

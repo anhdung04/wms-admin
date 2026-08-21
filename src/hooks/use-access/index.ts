@@ -58,7 +58,10 @@ export function useAccess() {
         console.warn(`[hasAccessByRoles]: '${roleItem}' is not a valid role`);
       }
     }
-    const isAuth = userRoles.some(item => roles.includes(item.toLowerCase()));
+    const roleNames = userRoles.map(item =>
+      (typeof item === 'string' ? item : item?.name ?? '').toLowerCase(),
+    );
+    const isAuth = roleNames.some(name => name && roles.includes(name));
     return isAuth;
   };
 

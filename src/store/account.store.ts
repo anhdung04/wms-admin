@@ -3,20 +3,23 @@ import { authApi } from '~/api/auth';
 
 import { create } from 'zustand';
 
-const initialState = {
+const initialState: UserInfoType = {
   id: '',
   username: '',
   fullName: '',
   avatar: '',
+  tenantId: '',
   type: '',
   roles: [],
-  menus: [],
+  permissionCodes: [],
+  warehouseIds: [],
 };
 
 type AccountState = UserInfoType;
 
 interface AccountAction {
   getUserInfo: () => Promise<UserInfoType>;
+  setUserInfo: (user: UserInfoType) => void;
   reset: () => void;
 }
 
@@ -29,6 +32,12 @@ export const useAccountStore = create<AccountState & AccountAction>()(set => ({
       ...response,
     });
     return response;
+  },
+
+  setUserInfo: user => {
+    set({
+      ...user,
+    });
   },
 
   reset: () => {

@@ -103,14 +103,11 @@ bun dev
 
 ```env
 # App config
-VITE_APP_NAME="React Antd Admin"
-VITE_APP_BASE_URL="/"
+VITE_GLOB_APP_TITLE="WMS Admin"
+VITE_BASE_HOME_PATH="/home"
 
-# API Base URL
-VITE_ROOT_API_BASE_URL="https://api.your-domain.com"
-
-# SSO / OAuth2 config (Optional)
-VITE_SSO_CLIENT_ID="your_client_id"
+# API Base URL (wms_api)
+VITE_ROOT_API_BASE_URL="http://localhost:4001"
 ```
 
 ---

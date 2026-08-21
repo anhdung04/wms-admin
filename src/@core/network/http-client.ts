@@ -12,6 +12,8 @@ export interface IHttpClientConfig extends CreateAxiosDefaults {
   ) => InternalAxiosRequestConfig<TDataRequest> | Promise<InternalAxiosRequestConfig<TDataRequest>>;
   handleError: (err: AxiosError<any, any>) => any;
   handleResponse: <TDataResponse = any>(response: AxiosResponse<TDataResponse>) => Promise<TDataResponse>;
+  /** Return true if tokens were refreshed and the request may be retried once. */
+  refreshAccessToken?: (failedRequest: InternalAxiosRequestConfig) => Promise<boolean>;
 }
 
 export interface IRequestConfigBase<TDataRequest = any> extends Omit<
@@ -32,19 +34,15 @@ export interface IRequestConfig<TDataRequest = any> extends IRequestConfigBase<T
   params?: TDataRequest;
 }
 
+type RetryableConfig = InternalAxiosRequestConfig & { __isRetryRequest?: boolean };
+
 const HttpClient = (baseConfig: IHttpClientConfig) => {
-  const { beforeRequest, handleError, handleResponse, ...configInit } = baseConfig;
+  const { beforeRequest, handleError, handleResponse, refreshAccessToken, ...configInit } = baseConfig;
   const initApi = () => {
     const api = axios.create(configInit);
     api.interceptors.request.use(async config => {
       return beforeRequest(config);
     });
-    // api.interceptors.response.use(
-    //     (response) => {
-    //         return response.data
-    //     },
-    //     (error) => Promise.reject(error)
-    // );
     return api;
   };
 
@@ -52,7 +50,27 @@ const HttpClient = (baseConfig: IHttpClientConfig) => {
   const executeApi = async <TDataResponse = any>(responsePromise: Promise<AxiosResponse<TDataResponse>>) => {
     return responsePromise
       .then(res => handleResponse(res))
-      .catch((err: AxiosError) => {
+      .catch(async (err: AxiosError) => {
+        const failedConfig = err.config as RetryableConfig | undefined;
+        const status = err.response?.status;
+        const url = failedConfig?.url ?? '';
+        const skipRefresh =
+          url.includes('/auth/login') || url.includes('/auth/refresh') || url.includes('/auth/logout');
+
+        if (
+          status === 401 &&
+          refreshAccessToken &&
+          failedConfig &&
+          !failedConfig.__isRetryRequest &&
+          !skipRefresh
+        ) {
+          const refreshed = await refreshAccessToken(failedConfig);
+          if (refreshed) {
+            failedConfig.__isRetryRequest = true;
+            return executeApi<TDataResponse>(instanceApi.request(failedConfig));
+          }
+        }
+
         throw handleError(err);
       });
   };

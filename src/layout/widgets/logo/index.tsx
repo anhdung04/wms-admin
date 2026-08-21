@@ -1,4 +1,4 @@
-import logo from '~/assets/svg/ape_logo.svg?url';
+import logo from '~/assets/svg/logo.svg?url';
 
 import { Typography } from 'antd';
 import { clsx } from 'clsx';

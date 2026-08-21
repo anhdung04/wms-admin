@@ -1,43 +1,24 @@
-import type { ColProps } from 'antd';
-
 import { BasicContent } from '~/components';
-import { Col, Row } from 'antd';
+import { useAccountStore } from '~/store';
 
-import BarChart from './containers/bar-chart';
-import CardList from './containers/card-list';
-import LineChart from './containers/line-chart';
+import { Card, Typography } from 'antd';
+import { useTranslation } from 'react-i18next';
 
-import PieChart from './containers/pie-chart';
-
-const wrapperCol: ColProps = {
-  xs: 24,
-  sm: 24,
-  md: 12,
-  lg: 12,
-  xl: 12,
-  xxl: 12,
-};
 export default function Home() {
+  const { t } = useTranslation();
+  const fullName = useAccountStore(state => state.fullName);
+  const greetingName = fullName ? `, ${fullName}` : '';
+
   return (
     <BasicContent>
-      <Row gutter={[20, 20]}>
-        <Col span={24}>
-          <CardList />
-        </Col>
-        <Col span={24}>
-          <LineChart />
-        </Col>
-        <Col span={24}>
-          <Row justify="space-between" gutter={[20, 20]}>
-            <Col {...wrapperCol}>
-              <BarChart />
-            </Col>
-            <Col {...wrapperCol}>
-              <PieChart />
-            </Col>
-          </Row>
-        </Col>
-      </Row>
+      <Card>
+        <Typography.Title level={3} className="!mt-0">
+          {t('home.welcome', { name: greetingName })}
+        </Typography.Title>
+        <Typography.Paragraph type="secondary" className="!mb-0">
+          {t('home.description')}
+        </Typography.Paragraph>
+      </Card>
     </BasicContent>
   );
 }

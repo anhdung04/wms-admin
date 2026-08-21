@@ -5,8 +5,12 @@ interface LayoutFooterProps {
   className?: string;
 }
 export default function LayoutFooter({ className }: LayoutFooterProps) {
-  const { enableFooter, companyName, companyWebsite, copyrightDate, ICPNumber, ICPLink } = usePreferencesStore();
+  const { enableFooter, companyName, companyWebsite, copyrightDate, ICPNumber, ICPLink } =
+    usePreferencesStore();
   if (!enableFooter) return null;
+
+  const year = copyrightDate || new Date().getFullYear();
+  const brand = companyName || import.meta.env.VITE_GLOB_APP_TITLE || 'WMS Admin';
 
   return (
     <footer
@@ -23,22 +27,17 @@ export default function LayoutFooter({ className }: LayoutFooterProps) {
           &nbsp;
         </span>
       ) : null}
-      Copyright &copy;&nbsp; 2025 &nbsp;
-      <a href="https://www.apetechs.com" rel="noreferrer noopener" target="_blank">
-        APETECHS &nbsp;
-      </a>
-      &nbsp;
-      {/* {copyrightDate}
-      {copyrightDate ? <>&nbsp;</> : ''}
-      {companyName ? (
-        <span>
-          <a href={companyWebsite} rel="noreferrer noopener" target="_blank">
-            {companyName}
-            &nbsp;
-          </a>
-        </span>
-      ) : null} */}
-      All right reserved
+      Copyright &copy;&nbsp;
+{year}
+&nbsp;
+{companyWebsite ? (
+        <a href={companyWebsite} rel="noreferrer noopener" target="_blank">
+          {brand}
+        </a>
+      ) : (
+        <span>{brand}</span>
+      )}
+      &nbsp;All rights reserved
     </footer>
   );
 }

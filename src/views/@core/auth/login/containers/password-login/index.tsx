@@ -1,27 +1,22 @@
-import { PASSWORD_RULES, USERNAME_RULES } from '~/common/constants';
-import { BasicButton } from '~/components';
-
 import { Button, Form, Input, Space } from 'antd';
+import { useTranslation } from 'react-i18next';
 
-import { useContext } from 'react';
-import { FormModeContext } from '../../form-mode-context';
 import { usePasswordLogin } from './use-password-login';
 
 const FORM_INITIAL_VALUES = {
-  username: 'admin@dev01.com',
-  password: '12345',
+  username: '',
+  password: '',
 };
 
 export const PasswordLogin = () => {
-  const { loading, passwordLoginForm, handleFinish, contextLoadingHolder, t } = usePasswordLogin();
-  const { setFormMode } = useContext(FormModeContext);
+  const { t } = useTranslation();
+  const { loading, passwordLoginForm, handleFinish } = usePasswordLogin();
+
   return (
     <>
-      {contextLoadingHolder}
       <Space direction="vertical">
         <h2 className="text-colorText mb-3 text-3xl font-bold leading-9 tracking-tight lg:text-4xl">
           {t('authority.welcomeBack')}
-          &nbsp; 👏
         </h2>
         <p className="lg:text-base text-sm text-colorTextSecondary">{t('authority.loginDescription')}</p>
       </Space>
@@ -33,52 +28,30 @@ export const PasswordLogin = () => {
         initialValues={FORM_INITIAL_VALUES}
         onFinish={handleFinish}
       >
-        <Form.Item label={t('authority.username')} name="username" rules={USERNAME_RULES(t)}>
-          <Input placeholder={t('form.username.required')} />
+        <Form.Item
+          label={t('authority.username')}
+          name="username"
+          rules={[{ required: true, message: t('form.username.required') }]}
+        >
+          <Input placeholder={t('form.username.required')} autoComplete="username" />
         </Form.Item>
 
-        <Form.Item label={t('authority.password')} name="password" rules={PASSWORD_RULES(t)}>
-          <Input.Password placeholder={t('form.password.required')} />
+        <Form.Item
+          label={t('authority.password')}
+          name="password"
+          rules={[
+            { required: true, message: t('form.password.required') },
+            { min: 6, message: t('form.password.invalid') },
+          ]}
+        >
+          <Input.Password placeholder={t('form.password.required')} autoComplete="current-password" />
         </Form.Item>
 
         <Form.Item>
-          <div className="flex justify-end mb-5 -mt-1 text-sm">
-            {/* <BasicButton
-              type="link"
-              className="p-0"
-              onPointerDown={() => {
-                setFormMode('codeLogin');
-              }}
-            >
-              {t('authority.codeLogin')}
-            </BasicButton> */}
-            <BasicButton
-              type="link"
-              className="p-0"
-              onPointerDown={() => {
-                setFormMode('forgotPassword');
-              }}
-            >
-              {t('authority.forgotPassword')}
-            </BasicButton>
-          </div>
           <Button block type="primary" htmlType="submit" loading={loading}>
             {t('authority.login')}
           </Button>
         </Form.Item>
-
-        <div className="text-sm text-center">
-          {t('authority.noAccountYet')}
-          <BasicButton
-            type="link"
-            className="px-1"
-            onPointerDown={() => {
-              setFormMode('register');
-            }}
-          >
-            {t('authority.goToRegister')}
-          </BasicButton>
-        </div>
       </Form>
     </>
   );

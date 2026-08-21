@@ -1,4 +1,5 @@
-import type { AuthType, ForgotPasswordReq, PasswordLoginReq, ResetPasswordReq } from '~/api/auth/types';
+import type { AuthType, PasswordLoginReq } from '~/api/auth/types';
+import { mapMemberToUserInfo } from '~/api/auth/types';
 import { useAccessStore, useAccountStore, useTabsStore } from '~/store';
 
 import { create } from 'zustand';
@@ -13,9 +14,8 @@ const initialState = {
 type AuthState = AuthType;
 
 interface AuthAction {
-  login: (loginPayload: PasswordLoginReq) => Promise<any>;
-  forgotPassword: (forgotPasswordPayload: ForgotPasswordReq) => Promise<any>;
-  resetPassword: (resetPasswordPayload: ResetPasswordReq) => Promise<any>;
+  login: (loginPayload: PasswordLoginReq) => Promise<void>;
+  refreshSession: () => Promise<boolean>;
   logout: () => Promise<void>;
   reset: () => void;
 }
@@ -26,58 +26,53 @@ export const useAuthStore = create<AuthState & AuthAction>()(
       ...initialState,
 
       login: async loginPayload => {
+        // Clear prior account so AuthGuard re-fetches /me + builds menus
+        useAccountStore.getState().reset();
+        useAccessStore.getState().reset();
         const response = await authApi.login(loginPayload);
-        return set({
-          ...response,
+        set({
+          accessToken: response.accessToken,
+          refreshToken: response.refreshToken,
         });
       },
-      forgotPassword: async forgotPasswordPayload => {
-        const response = await authApi.forgotPassword(forgotPasswordPayload);
-        return set({
-          ...response,
-        });
+
+      refreshSession: async () => {
+        const { refreshToken } = get();
+        if (!refreshToken) return false;
+        try {
+          const response = await authApi.refreshToken({ refreshToken });
+          set({
+            accessToken: response.accessToken,
+            refreshToken: response.refreshToken,
+          });
+          if (response.member) {
+            useAccountStore.getState().setUserInfo(mapMemberToUserInfo(response.member));
+          }
+          return true;
+        } catch {
+          return false;
+        }
       },
-      resetPassword: async resetPasswordPayload => {
-        const response = await authApi.resetPassword(resetPasswordPayload);
-        return set({
-          ...response,
-        });
-      },
+
       logout: async () => {
-        /**
-         * clear token and other information
-         */
+        const { refreshToken, accessToken } = get();
+        if (accessToken && refreshToken) {
+          try {
+            await authApi.logout({ refreshToken });
+          } catch {
+            // Still clear local session even if revoke fails
+          }
+        }
         get().reset();
       },
 
       reset: () => {
-        /**
-         * Clear token
-         */
         set({
           ...initialState,
         });
-        /**
-         * Clear user information
-         * @see {@link https://github.com/pmndrs/zustand?tab=readme-ov-file#read-from-state-in-actions | Read from state in actions}
-         */
         useAccountStore.getState().reset();
-
-        /**
-         * Clear permission information
-         * @see https://github.com/pmndrs/zustand?tab=readme-ov-file#readingwriting-state-and-reacting-to-changes-outside-of-components
-         */
         useAccessStore.getState().reset();
-
-        /**
-         * Clear tabs
-         */
         useTabsStore.getState().resetTabs();
-
-        /**
-         * Clear keepAlive cache
-         * In the container-layout component, automatically refresh the keepAlive cache based on openTabs
-         */
       },
     }),
     { name: 'access-token' },

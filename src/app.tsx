@@ -4,7 +4,7 @@ import { Suspense, useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RouterProvider } from 'react-router/dom';
 import { AntdApp, JSSThemeProvider } from '~/components';
-import { usePreferences, useScrollToHash } from '~/hooks';
+import { usePreferences } from '~/hooks';
 
 import { AppVersionMonitor } from '~/layout/widgets/version-monitor';
 import { ANT_DESIGN_LOCALE } from '~/locales';
@@ -30,8 +30,6 @@ export default function App() {
     checkUpdatesInterval,
     sideCollapsedWidth,
   } = usePreferences();
-
-  useScrollToHash();
 
   /**
    * ant design internationalization

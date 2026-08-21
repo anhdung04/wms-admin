@@ -1,16 +1,22 @@
-import { Form, message } from 'antd';
+import { Form } from 'antd';
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router';
 import { PasswordLoginReq } from '~/api/auth';
 import { useToat } from '~/hooks';
 import { useAuthStore } from '~/store';
+import { LOGIN_PATH } from '~/views/@core/core.path';
+
+function resolveRedirect(raw: string | null): string {
+  const home = import.meta.env.VITE_BASE_HOME_PATH;
+  if (!raw || !raw.startsWith('/') || raw === LOGIN_PATH || raw.startsWith('//')) {
+    return home;
+  }
+  return raw;
+}
 
 export const usePasswordLogin = () => {
   const [loading, setLoading] = useState(false);
   const [passwordLoginForm] = Form.useForm();
-  const { t } = useTranslation();
-  const [messageLoadingApi, contextLoadingHolder] = message.useMessage();
   const toast = useToat();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -18,34 +24,23 @@ export const usePasswordLogin = () => {
 
   const handleFinish = async (values: PasswordLoginReq) => {
     setLoading(true);
-    messageLoadingApi?.loading(t('authority.loginInProgress'), 0);
-
     try {
-      await login(values);
-      messageLoadingApi?.destroy();
+      await login({
+        username: values.username.trim(),
+        password: values.password,
+      });
       toast.success('authority.loginSuccess');
-      const redirect = searchParams.get('redirect');
-      if (redirect) {
-        navigate(`/${redirect.slice(1)}`);
-      } else {
-        navigate(import.meta.env.VITE_BASE_HOME_PATH);
-      }
+      navigate(resolveRedirect(searchParams.get('redirect')), { replace: true });
     } catch (error) {
-      messageLoadingApi?.destroy();
       toast.handleError(error);
-      setTimeout(() => {
-        toast.destroy();
-        setLoading(false);
-      }, 1000);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return {
     loading,
     passwordLoginForm,
-    contextLoadingHolder,
     handleFinish,
-    t,
   };
 };
