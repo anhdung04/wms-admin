@@ -1,6 +1,8 @@
 {
     "menu": {
         "home": "Trang chủ",
+        "masterData": "Danh mục",
+        "warehouse": "Kho",
         "access": "Demo Truy cập",
         "accessMode": "Chế độ Truy cập",
         "pageControl": "Kiểm soát Trang",
@@ -103,5 +105,21 @@
     "collapseAll": "Thu gọn Tất cả",
     "checkAll": "Chọn Tất cả",
     "cancelAll": "Hủy Tất cả",
-    "register": "Đăng ký"
+    "register": "Đăng ký",
+    "baseFilter": {
+        "search": "Tìm kiếm",
+        "refresh": "Làm mới",
+        "enter": "Nhập",
+        "select": "Chọn",
+        "fromDate": "Từ ngày",
+        "toDate": "Đến ngày",
+        "validation": {
+            "required": "Vui lòng nhập",
+            "invalid": "không hợp lệ",
+            "maxLength": "Độ dài tối đa là",
+            "minLength": "Độ dài tối thiểu là",
+            "characters": "ký tự",
+            "invalidChars": "chứa ký tự không hợp lệ"
+        }
+    }
 }

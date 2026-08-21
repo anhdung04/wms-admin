@@ -1,6 +1,8 @@
 {
     "menu": {
         "home": "Home",
+        "masterData": "Master Data",
+        "warehouse": "Warehouse",
         "access": "Access Demo",
         "accessMode": "Access Mode",
         "pageControl": "Page Control",
@@ -103,5 +105,21 @@
     "collapseAll": "Collapse All",
     "checkAll": "Select All",
     "cancelAll": "Cancel All",
-    "register": "Register"
+    "register": "Register",
+    "baseFilter": {
+        "search": "Search",
+        "refresh": "Refresh",
+        "enter": "Enter",
+        "select": "Select",
+        "fromDate": "From date",
+        "toDate": "To date",
+        "validation": {
+            "required": "Please enter",
+            "invalid": "is invalid",
+            "maxLength": "Maximum length is",
+            "minLength": "Minimum length is",
+            "characters": "characters",
+            "invalidChars": "contains invalid characters"
+        }
+    }
 }

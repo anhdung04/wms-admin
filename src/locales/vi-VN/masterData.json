@@ -1,0 +1,43 @@
+{
+  "warehouse": {
+    "fields": {
+      "code": "Mã kho",
+      "name": "Tên kho",
+      "locationAddress": "Địa chỉ",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: WH-HN-01",
+      "name": "Nhập tên kho",
+      "locationAddress": "Nhập địa chỉ kho"
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã kho",
+      "codePattern": "Mã kho chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên kho"
+    },
+    "modals": {
+      "createTitle": "Thêm kho",
+      "updateTitle": "Cập nhật kho"
+    },
+    "messages": {
+      "createSuccess": "Thêm kho thành công",
+      "createError": "Thêm kho thất bại",
+      "updateSuccess": "Cập nhật kho thành công",
+      "updateError": "Cập nhật kho thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt kho này?",
+      "deactivate": "Bạn có chắc muốn ngừng kho này?"
+    }
+  }
+}

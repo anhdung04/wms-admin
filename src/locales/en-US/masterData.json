@@ -1,0 +1,43 @@
+{
+  "warehouse": {
+    "fields": {
+      "code": "Warehouse code",
+      "name": "Warehouse name",
+      "locationAddress": "Address",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. WH-HN-01",
+      "name": "Enter warehouse name",
+      "locationAddress": "Enter warehouse address"
+    },
+    "validation": {
+      "codeRequired": "Warehouse code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Warehouse name is required"
+    },
+    "modals": {
+      "createTitle": "Create warehouse",
+      "updateTitle": "Update warehouse"
+    },
+    "messages": {
+      "createSuccess": "Warehouse created",
+      "createError": "Failed to create warehouse",
+      "updateSuccess": "Warehouse updated",
+      "updateError": "Failed to update warehouse"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this warehouse?",
+      "deactivate": "Deactivate this warehouse?"
+    }
+  }
+}
