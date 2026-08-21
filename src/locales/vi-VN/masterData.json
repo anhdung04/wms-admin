@@ -39,5 +39,49 @@
       "activate": "Bạn có chắc muốn kích hoạt kho này?",
       "deactivate": "Bạn có chắc muốn ngừng kho này?"
     }
+  },
+  "zone": {
+    "fields": {
+      "code": "Mã khu",
+      "name": "Tên khu",
+      "description": "Mô tả",
+      "warehouse": "Kho",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: Z-COLD",
+      "name": "Nhập tên khu",
+      "description": "Nhập mô tả",
+      "warehouse": "Chọn kho"
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã khu",
+      "codePattern": "Mã khu chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên khu",
+      "warehouseRequired": "Vui lòng chọn kho"
+    },
+    "modals": {
+      "createTitle": "Thêm khu vực",
+      "updateTitle": "Cập nhật khu vực"
+    },
+    "messages": {
+      "createSuccess": "Thêm khu vực thành công",
+      "createError": "Thêm khu vực thất bại",
+      "updateSuccess": "Cập nhật khu vực thành công",
+      "updateError": "Cập nhật khu vực thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt khu vực này?",
+      "deactivate": "Bạn có chắc muốn ngừng khu vực này?"
+    }
   }
 }

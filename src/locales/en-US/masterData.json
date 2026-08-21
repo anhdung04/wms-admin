@@ -39,5 +39,49 @@
       "activate": "Activate this warehouse?",
       "deactivate": "Deactivate this warehouse?"
     }
+  },
+  "zone": {
+    "fields": {
+      "code": "Zone code",
+      "name": "Zone name",
+      "description": "Description",
+      "warehouse": "Warehouse",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. Z-COLD",
+      "name": "Enter zone name",
+      "description": "Enter description",
+      "warehouse": "Select warehouse"
+    },
+    "validation": {
+      "codeRequired": "Zone code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Zone name is required",
+      "warehouseRequired": "Warehouse is required"
+    },
+    "modals": {
+      "createTitle": "Create zone",
+      "updateTitle": "Update zone"
+    },
+    "messages": {
+      "createSuccess": "Zone created",
+      "createError": "Failed to create zone",
+      "updateSuccess": "Zone updated",
+      "updateError": "Failed to update zone"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this zone?",
+      "deactivate": "Deactivate this zone?"
+    }
   }
 }

@@ -7,6 +7,7 @@ import type {
   UpdateWarehouseReq,
   WarehouseType,
 } from './types';
+import { WarehouseStatus } from './types';
 
 export * from './types';
 
@@ -51,6 +52,15 @@ class WarehouseApi {
     rootApiConnector
       .post<WarehouseType>(ENDPOINT.INACTIVE(id))
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<WarehouseType>;
+
+  getOptions = async () => {
+    const res = await this.list({
+      pageIndex: 1,
+      pageSize: 1000,
+      status: WarehouseStatus.ACTIVE,
+    });
+    return res.data ?? [];
+  };
 }
 
 export const warehouseApi = new WarehouseApi();

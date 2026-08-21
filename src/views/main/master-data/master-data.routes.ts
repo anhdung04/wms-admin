@@ -1,12 +1,13 @@
-import { BookOutlined, ShopOutlined } from '@ant-design/icons';
+import { BookOutlined, ClusterOutlined, ShopOutlined } from '@ant-design/icons';
 import { createElement, lazy } from 'react';
 import { ContainerLayout } from '~/layout';
 import { $t } from '~/locales';
 import type { AppRouteRecordRaw } from '~/router/types';
 import { MAIN_MENU_ORDER } from '../main-menu.order';
-import { MASTER_DATA_PATH, WAREHOUSE_PATH } from './master-data.path';
+import { MASTER_DATA_PATH, WAREHOUSE_PATH, ZONE_PATH } from './master-data.path';
 
 const WarehouseView = lazy(() => import('~/views/main/master-data/warehouse'));
+const ZoneView = lazy(() => import('~/views/main/master-data/zone'));
 
 const routes: AppRouteRecordRaw[] = [
   {
@@ -25,6 +26,15 @@ const routes: AppRouteRecordRaw[] = [
           keepAlive: false,
           title: $t('common.menu.warehouse'),
           icon: createElement(ShopOutlined),
+        },
+      },
+      {
+        path: ZONE_PATH,
+        Component: ZoneView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.zone'),
+          icon: createElement(ClusterOutlined),
         },
       },
     ],
