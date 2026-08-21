@@ -140,6 +140,19 @@ export const usePreferencesStore = create<PreferencesState & PreferencesAction>(
         });
       },
     }),
-    { name: 'preferences' },
+    {
+      name: 'preferences',
+      merge: (persisted, current) => {
+        const state = {
+          ...current,
+          ...(persisted as Partial<typeof DEFAULT_PREFERENCES>),
+        };
+        const language = String(state.language ?? '');
+        if (language !== 'en-US' && language !== 'vi-VN') {
+          state.language = 'vi-VN';
+        }
+        return state;
+      },
+    },
   ),
 );

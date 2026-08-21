@@ -1,31 +1,21 @@
 /**
- * 通用的语言模块映射类型，表示可以嵌套的对象结构
+ * Nested language module map type
  */
 interface LanguageModule<T> {
   [key: string]: T | any;
 }
 
 /**
- * 语言文件的参数类型，用于描述导入的语言文件集合
+ * Language file map from import.meta.glob
  */
 type LanguageFileMap = Record<string, LanguageModule<LanguageFileMap>>;
-
-export function getZhCnLang() {
-  const langFiles = import.meta.glob<LanguageFileMap>('./zh-CN/**/*.json', {
-    import: 'default',
-    eager: true,
-  });
-  const result = organizeLanguageFiles(langFiles);
-  return result;
-}
 
 export function getEnUsLang() {
   const langFiles = import.meta.glob<LanguageFileMap>('./en-US/**/*.json', {
     import: 'default',
     eager: true,
   });
-  const result = organizeLanguageFiles(langFiles);
-  return result;
+  return organizeLanguageFiles(langFiles);
 }
 
 export function getViVnLang() {
@@ -33,8 +23,7 @@ export function getViVnLang() {
     import: 'default',
     eager: true,
   });
-  const result = organizeLanguageFiles(langFiles);
-  return result;
+  return organizeLanguageFiles(langFiles);
 }
 
 export function organizeLanguageFiles(files: LanguageFileMap) {

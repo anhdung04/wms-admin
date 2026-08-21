@@ -11,7 +11,6 @@ import { ANT_DESIGN_LOCALE } from '~/locales';
 
 import { router } from './router';
 import { customAntdDarkTheme, customAntdLightTheme } from './styles/theme/antd/antd-theme';
-import 'dayjs/locale/zh-cn';
 import 'dayjs/locale/vi';
 
 export default function App() {
@@ -46,9 +45,7 @@ export default function App() {
   useEffect(() => {
     if (language === 'en-US') {
       dayjs.locale('en');
-    } else if (language === 'zh-CN') {
-      dayjs.locale('zh-cn');
-    } else if (language === 'vi-VN') {
+    } else {
       dayjs.locale('vi');
     }
   }, [language]);
