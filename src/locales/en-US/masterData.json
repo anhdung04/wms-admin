@@ -83,5 +83,47 @@
       "activate": "Activate this zone?",
       "deactivate": "Deactivate this zone?"
     }
+  },
+  "aisle": {
+    "fields": {
+      "code": "Aisle code",
+      "name": "Aisle name",
+      "zone": "Zone",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. A-01",
+      "name": "Enter aisle name",
+      "zone": "Select zone"
+    },
+    "validation": {
+      "codeRequired": "Aisle code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Aisle name is required",
+      "zoneRequired": "Zone is required"
+    },
+    "modals": {
+      "createTitle": "Create aisle",
+      "updateTitle": "Update aisle"
+    },
+    "messages": {
+      "createSuccess": "Aisle created",
+      "createError": "Failed to create aisle",
+      "updateSuccess": "Aisle updated",
+      "updateError": "Failed to update aisle"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this aisle?",
+      "deactivate": "Deactivate this aisle?"
+    }
   }
 }

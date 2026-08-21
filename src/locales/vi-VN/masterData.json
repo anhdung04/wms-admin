@@ -83,5 +83,47 @@
       "activate": "Bạn có chắc muốn kích hoạt khu vực này?",
       "deactivate": "Bạn có chắc muốn ngừng khu vực này?"
     }
+  },
+  "aisle": {
+    "fields": {
+      "code": "Mã lối đi",
+      "name": "Tên lối đi",
+      "zone": "Khu vực",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: A-01",
+      "name": "Nhập tên lối đi",
+      "zone": "Chọn khu vực"
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã lối đi",
+      "codePattern": "Mã lối đi chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên lối đi",
+      "zoneRequired": "Vui lòng chọn khu vực"
+    },
+    "modals": {
+      "createTitle": "Thêm lối đi",
+      "updateTitle": "Cập nhật lối đi"
+    },
+    "messages": {
+      "createSuccess": "Thêm lối đi thành công",
+      "createError": "Thêm lối đi thất bại",
+      "updateSuccess": "Cập nhật lối đi thành công",
+      "updateError": "Cập nhật lối đi thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt lối đi này?",
+      "deactivate": "Bạn có chắc muốn ngừng lối đi này?"
+    }
   }
 }
