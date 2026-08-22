@@ -259,5 +259,138 @@
       "activate": "Bạn có chắc muốn kích hoạt vị trí này?",
       "deactivate": "Bạn có chắc muốn ngừng vị trí này?"
     }
+  },
+  "uom": {
+    "fields": {
+      "abbreviation": "Ký hiệu",
+      "name": "Tên đơn vị",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "abbreviation": "VD: EA",
+      "name": "Nhập tên đơn vị"
+    },
+    "validation": {
+      "abbreviationRequired": "Vui lòng nhập ký hiệu",
+      "abbreviationMax": "Ký hiệu tối đa 10 ký tự",
+      "nameRequired": "Vui lòng nhập tên đơn vị"
+    },
+    "modals": {
+      "createTitle": "Thêm đơn vị tính",
+      "updateTitle": "Cập nhật đơn vị tính"
+    },
+    "messages": {
+      "createSuccess": "Thêm đơn vị tính thành công",
+      "createError": "Thêm đơn vị tính thất bại",
+      "updateSuccess": "Cập nhật đơn vị tính thành công",
+      "updateError": "Cập nhật đơn vị tính thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt đơn vị này?",
+      "deactivate": "Bạn có chắc muốn ngừng đơn vị này?"
+    }
+  },
+  "category": {
+    "fields": {
+      "code": "Mã danh mục",
+      "name": "Tên danh mục",
+      "parent": "Danh mục cha",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: CAT_FASHION",
+      "name": "Nhập tên danh mục",
+      "parent": "Chọn danh mục cha"
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã danh mục",
+      "codePattern": "Mã chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên danh mục"
+    },
+    "modals": {
+      "createTitle": "Thêm danh mục",
+      "updateTitle": "Cập nhật danh mục"
+    },
+    "messages": {
+      "createSuccess": "Thêm danh mục thành công",
+      "createError": "Thêm danh mục thất bại",
+      "updateSuccess": "Cập nhật danh mục thành công",
+      "updateError": "Cập nhật danh mục thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt danh mục này?",
+      "deactivate": "Bạn có chắc muốn ngừng danh mục này?"
+    }
+  },
+  "product": {
+    "fields": {
+      "sku": "SKU",
+      "name": "Tên sản phẩm",
+      "baseUom": "Đơn vị cơ sở",
+      "category": "Danh mục",
+      "barcode": "Barcode",
+      "description": "Mô tả",
+      "storageCondition": "Điều kiện bảo quản",
+      "lotManagement": "Quản lý lot",
+      "expiryManagement": "Quản lý HSD",
+      "serialTracking": "Theo dõi serial",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "sku": "VD: SKU_001",
+      "name": "Nhập tên sản phẩm",
+      "baseUom": "Chọn đơn vị",
+      "category": "Chọn danh mục",
+      "barcode": "Nhập barcode",
+      "description": "Nhập mô tả",
+      "storageCondition": "VD: 2-8°C"
+    },
+    "validation": {
+      "skuRequired": "Vui lòng nhập SKU",
+      "skuPattern": "SKU chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên sản phẩm",
+      "baseUomRequired": "Vui lòng chọn đơn vị cơ sở"
+    },
+    "modals": {
+      "createTitle": "Thêm sản phẩm",
+      "updateTitle": "Cập nhật sản phẩm"
+    },
+    "messages": {
+      "createSuccess": "Thêm sản phẩm thành công",
+      "createError": "Thêm sản phẩm thất bại",
+      "updateSuccess": "Cập nhật sản phẩm thành công",
+      "updateError": "Cập nhật sản phẩm thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt sản phẩm này?",
+      "deactivate": "Bạn có chắc muốn ngừng sản phẩm này?"
+    }
   }
 }

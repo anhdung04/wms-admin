@@ -1,11 +1,14 @@
 import {
   ApartmentOutlined,
+  AppstoreOutlined,
   BookOutlined,
   ClusterOutlined,
   EnvironmentOutlined,
   InsertRowAboveOutlined,
   InsertRowLeftOutlined,
   ShopOutlined,
+  ShoppingOutlined,
+  TagOutlined,
 } from '@ant-design/icons';
 import { createElement, lazy } from 'react';
 import { ContainerLayout } from '~/layout';
@@ -14,10 +17,13 @@ import type { AppRouteRecordRaw } from '~/router/types';
 import { MAIN_MENU_ORDER } from '../main-menu.order';
 import {
   AISLE_PATH,
+  CATEGORY_PATH,
   LEVEL_PATH,
   LOCATION_PATH,
   MASTER_DATA_PATH,
+  PRODUCT_PATH,
   RACK_PATH,
+  UOM_PATH,
   WAREHOUSE_PATH,
   ZONE_PATH,
 } from './master-data.path';
@@ -28,6 +34,9 @@ const AisleView = lazy(() => import('~/views/main/master-data/aisle'));
 const RackView = lazy(() => import('~/views/main/master-data/rack'));
 const LevelView = lazy(() => import('~/views/main/master-data/level'));
 const LocationView = lazy(() => import('~/views/main/master-data/location'));
+const UomView = lazy(() => import('~/views/main/master-data/uom'));
+const CategoryView = lazy(() => import('~/views/main/master-data/category'));
+const ProductView = lazy(() => import('~/views/main/master-data/product'));
 
 const routes: AppRouteRecordRaw[] = [
   {
@@ -91,6 +100,33 @@ const routes: AppRouteRecordRaw[] = [
           keepAlive: false,
           title: $t('common.menu.location'),
           icon: createElement(EnvironmentOutlined),
+        },
+      },
+      {
+        path: UOM_PATH,
+        Component: UomView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.uom'),
+          icon: createElement(TagOutlined),
+        },
+      },
+      {
+        path: CATEGORY_PATH,
+        Component: CategoryView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.category'),
+          icon: createElement(AppstoreOutlined),
+        },
+      },
+      {
+        path: PRODUCT_PATH,
+        Component: ProductView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.product'),
+          icon: createElement(ShoppingOutlined),
         },
       },
     ],

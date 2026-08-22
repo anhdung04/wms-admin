@@ -259,5 +259,138 @@
       "activate": "Activate this location?",
       "deactivate": "Deactivate this location?"
     }
+  },
+  "uom": {
+    "fields": {
+      "abbreviation": "Abbreviation",
+      "name": "Name",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "abbreviation": "e.g. EA",
+      "name": "Enter unit name"
+    },
+    "validation": {
+      "abbreviationRequired": "Abbreviation is required",
+      "abbreviationMax": "Max 10 characters",
+      "nameRequired": "Name is required"
+    },
+    "modals": {
+      "createTitle": "Create UOM",
+      "updateTitle": "Update UOM"
+    },
+    "messages": {
+      "createSuccess": "UOM created",
+      "createError": "Failed to create UOM",
+      "updateSuccess": "UOM updated",
+      "updateError": "Failed to update UOM"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this UOM?",
+      "deactivate": "Deactivate this UOM?"
+    }
+  },
+  "category": {
+    "fields": {
+      "code": "Category code",
+      "name": "Category name",
+      "parent": "Parent category",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. CAT_FASHION",
+      "name": "Enter category name",
+      "parent": "Select parent"
+    },
+    "validation": {
+      "codeRequired": "Code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Name is required"
+    },
+    "modals": {
+      "createTitle": "Create category",
+      "updateTitle": "Update category"
+    },
+    "messages": {
+      "createSuccess": "Category created",
+      "createError": "Failed to create category",
+      "updateSuccess": "Category updated",
+      "updateError": "Failed to update category"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this category?",
+      "deactivate": "Deactivate this category?"
+    }
+  },
+  "product": {
+    "fields": {
+      "sku": "SKU",
+      "name": "Product name",
+      "baseUom": "Base UOM",
+      "category": "Category",
+      "barcode": "Barcode",
+      "description": "Description",
+      "storageCondition": "Storage condition",
+      "lotManagement": "Lot management",
+      "expiryManagement": "Expiry management",
+      "serialTracking": "Serial tracking",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "sku": "e.g. SKU_001",
+      "name": "Enter product name",
+      "baseUom": "Select UOM",
+      "category": "Select category",
+      "barcode": "Enter barcode",
+      "description": "Enter description",
+      "storageCondition": "e.g. 2-8°C"
+    },
+    "validation": {
+      "skuRequired": "SKU is required",
+      "skuPattern": "SKU may only contain letters, numbers, and underscore",
+      "nameRequired": "Name is required",
+      "baseUomRequired": "Base UOM is required"
+    },
+    "modals": {
+      "createTitle": "Create product",
+      "updateTitle": "Update product"
+    },
+    "messages": {
+      "createSuccess": "Product created",
+      "createError": "Failed to create product",
+      "updateSuccess": "Product updated",
+      "updateError": "Failed to update product"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this product?",
+      "deactivate": "Deactivate this product?"
+    }
   }
 }
