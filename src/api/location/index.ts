@@ -53,12 +53,13 @@ class LocationApi {
       .post<LocationType>(ENDPOINT.INACTIVE(id))
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<LocationType>;
 
-  getOptions = async (levelId?: string) => {
+  getOptions = async (params?: { levelId?: string; warehouseId?: string }) => {
     const res = await this.list({
       pageIndex: 1,
       pageSize: 1000,
       status: LocationStatus.ACTIVE,
-      levelId,
+      levelId: params?.levelId,
+      warehouseId: params?.warehouseId,
     });
     return res.data ?? [];
   };
