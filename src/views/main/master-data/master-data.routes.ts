@@ -2,6 +2,7 @@ import {
   ApartmentOutlined,
   AppstoreOutlined,
   BookOutlined,
+  CarOutlined,
   ClusterOutlined,
   EnvironmentOutlined,
   InsertRowAboveOutlined,
@@ -9,6 +10,8 @@ import {
   ShopOutlined,
   ShoppingOutlined,
   TagOutlined,
+  TeamOutlined,
+  IdcardOutlined,
 } from '@ant-design/icons';
 import { createElement, lazy } from 'react';
 import { ContainerLayout } from '~/layout';
@@ -17,12 +20,15 @@ import type { AppRouteRecordRaw } from '~/router/types';
 import { MAIN_MENU_ORDER } from '../main-menu.order';
 import {
   AISLE_PATH,
+  CARRIER_PATH,
   CATEGORY_PATH,
+  CUSTOMER_PATH,
   LEVEL_PATH,
   LOCATION_PATH,
   MASTER_DATA_PATH,
   PRODUCT_PATH,
   RACK_PATH,
+  SUPPLIER_PATH,
   UOM_PATH,
   WAREHOUSE_PATH,
   ZONE_PATH,
@@ -37,6 +43,9 @@ const LocationView = lazy(() => import('~/views/main/master-data/location'));
 const UomView = lazy(() => import('~/views/main/master-data/uom'));
 const CategoryView = lazy(() => import('~/views/main/master-data/category'));
 const ProductView = lazy(() => import('~/views/main/master-data/product'));
+const SupplierView = lazy(() => import('~/views/main/master-data/supplier'));
+const CustomerView = lazy(() => import('~/views/main/master-data/customer'));
+const CarrierView = lazy(() => import('~/views/main/master-data/carrier'));
 
 const routes: AppRouteRecordRaw[] = [
   {
@@ -127,6 +136,33 @@ const routes: AppRouteRecordRaw[] = [
           keepAlive: false,
           title: $t('common.menu.product'),
           icon: createElement(ShoppingOutlined),
+        },
+      },
+      {
+        path: SUPPLIER_PATH,
+        Component: SupplierView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.supplier'),
+          icon: createElement(TeamOutlined),
+        },
+      },
+      {
+        path: CUSTOMER_PATH,
+        Component: CustomerView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.customer'),
+          icon: createElement(IdcardOutlined),
+        },
+      },
+      {
+        path: CARRIER_PATH,
+        Component: CarrierView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.carrier'),
+          icon: createElement(CarOutlined),
         },
       },
     ],

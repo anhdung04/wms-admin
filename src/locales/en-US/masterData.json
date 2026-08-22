@@ -392,5 +392,128 @@
       "activate": "Activate this product?",
       "deactivate": "Deactivate this product?"
     }
+  },
+  "supplier": {
+    "fields": {
+      "code": "Supplier code",
+      "name": "Supplier name",
+      "contactInfo": "Contact info",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. SUP_01",
+      "name": "Enter supplier name",
+      "contactInfo": "Phone, email, address..."
+    },
+    "validation": {
+      "codeRequired": "Code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Name is required"
+    },
+    "modals": {
+      "createTitle": "Create supplier",
+      "updateTitle": "Update supplier"
+    },
+    "messages": {
+      "createSuccess": "Supplier created",
+      "createError": "Failed to create supplier",
+      "updateSuccess": "Supplier updated",
+      "updateError": "Failed to update supplier"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this supplier?",
+      "deactivate": "Deactivate this supplier?"
+    }
+  },
+  "customer": {
+    "fields": {
+      "code": "Customer code",
+      "name": "Customer name",
+      "contactInfo": "Contact info",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. CUS_01",
+      "name": "Enter customer name",
+      "contactInfo": "Phone, email, address..."
+    },
+    "validation": {
+      "codeRequired": "Code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Name is required"
+    },
+    "modals": {
+      "createTitle": "Create customer",
+      "updateTitle": "Update customer"
+    },
+    "messages": {
+      "createSuccess": "Customer created",
+      "createError": "Failed to create customer",
+      "updateSuccess": "Customer updated",
+      "updateError": "Failed to update customer"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this customer?",
+      "deactivate": "Deactivate this customer?"
+    }
+  },
+  "carrier": {
+    "fields": {
+      "code": "Carrier code",
+      "name": "Carrier name",
+      "contactInfo": "Contact info",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. CAR_01",
+      "name": "Enter carrier name",
+      "contactInfo": "Phone, email, address..."
+    },
+    "validation": {
+      "codeRequired": "Code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Name is required"
+    },
+    "modals": {
+      "createTitle": "Create carrier",
+      "updateTitle": "Update carrier"
+    },
+    "messages": {
+      "createSuccess": "Carrier created",
+      "createError": "Failed to create carrier",
+      "updateSuccess": "Carrier updated",
+      "updateError": "Failed to update carrier"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this carrier?",
+      "deactivate": "Deactivate this carrier?"
+    }
   }
 }

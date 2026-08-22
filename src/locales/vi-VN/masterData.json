@@ -392,5 +392,128 @@
       "activate": "Bạn có chắc muốn kích hoạt sản phẩm này?",
       "deactivate": "Bạn có chắc muốn ngừng sản phẩm này?"
     }
+  },
+  "supplier": {
+    "fields": {
+      "code": "Mã nhà cung cấp",
+      "name": "Tên nhà cung cấp",
+      "contactInfo": "Thông tin liên hệ",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: SUP_01",
+      "name": "Nhập tên nhà cung cấp",
+      "contactInfo": "SĐT, email, địa chỉ..."
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã nhà cung cấp",
+      "codePattern": "Mã chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên nhà cung cấp"
+    },
+    "modals": {
+      "createTitle": "Thêm nhà cung cấp",
+      "updateTitle": "Cập nhật nhà cung cấp"
+    },
+    "messages": {
+      "createSuccess": "Thêm nhà cung cấp thành công",
+      "createError": "Thêm nhà cung cấp thất bại",
+      "updateSuccess": "Cập nhật nhà cung cấp thành công",
+      "updateError": "Cập nhật nhà cung cấp thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt nhà cung cấp này?",
+      "deactivate": "Bạn có chắc muốn ngừng nhà cung cấp này?"
+    }
+  },
+  "customer": {
+    "fields": {
+      "code": "Mã khách hàng",
+      "name": "Tên khách hàng",
+      "contactInfo": "Thông tin liên hệ",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: CUS_01",
+      "name": "Nhập tên khách hàng",
+      "contactInfo": "SĐT, email, địa chỉ..."
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã khách hàng",
+      "codePattern": "Mã chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên khách hàng"
+    },
+    "modals": {
+      "createTitle": "Thêm khách hàng",
+      "updateTitle": "Cập nhật khách hàng"
+    },
+    "messages": {
+      "createSuccess": "Thêm khách hàng thành công",
+      "createError": "Thêm khách hàng thất bại",
+      "updateSuccess": "Cập nhật khách hàng thành công",
+      "updateError": "Cập nhật khách hàng thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt khách hàng này?",
+      "deactivate": "Bạn có chắc muốn ngừng khách hàng này?"
+    }
+  },
+  "carrier": {
+    "fields": {
+      "code": "Mã đơn vị vận chuyển",
+      "name": "Tên đơn vị vận chuyển",
+      "contactInfo": "Thông tin liên hệ",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: CAR_01",
+      "name": "Nhập tên đơn vị vận chuyển",
+      "contactInfo": "SĐT, email, địa chỉ..."
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã đơn vị vận chuyển",
+      "codePattern": "Mã chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên đơn vị vận chuyển"
+    },
+    "modals": {
+      "createTitle": "Thêm đơn vị vận chuyển",
+      "updateTitle": "Cập nhật đơn vị vận chuyển"
+    },
+    "messages": {
+      "createSuccess": "Thêm đơn vị vận chuyển thành công",
+      "createError": "Thêm đơn vị vận chuyển thất bại",
+      "updateSuccess": "Cập nhật đơn vị vận chuyển thành công",
+      "updateError": "Cập nhật đơn vị vận chuyển thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt đơn vị vận chuyển này?",
+      "deactivate": "Bạn có chắc muốn ngừng đơn vị vận chuyển này?"
+    }
   }
 }
