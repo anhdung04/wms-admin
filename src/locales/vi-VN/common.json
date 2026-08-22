@@ -15,6 +15,7 @@
         "supplier": "Nhà cung cấp",
         "customer": "Khách hàng",
         "carrier": "Đơn vị vận chuyển",
+        "inbound": "Nhập kho",
         "access": "Demo Truy cập",
         "accessMode": "Chế độ Truy cập",
         "pageControl": "Kiểm soát Trang",

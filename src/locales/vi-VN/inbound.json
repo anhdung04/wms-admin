@@ -1,0 +1,114 @@
+{
+  "title": "Nhập kho",
+  "createTitle": "Tạo phiếu nhập kho",
+  "detailTitle": "Chi tiết phiếu nhập",
+  "receiveTitle": "Nhận hàng theo dòng",
+  "qcTitle": "Kiểm tra chất lượng (QC)",
+  "putawayTitle": "Cất hàng (Putaway)",
+  "status": {
+    "PLANNED": "Kế hoạch",
+    "RECEIVING": "Đang nhận",
+    "RECEIVED": "Đã nhận",
+    "PUTAWAY": "Đang cất",
+    "COMPLETED": "Hoàn thành",
+    "CANCELLED": "Đã hủy"
+  },
+  "qcResult": {
+    "PASS": "Đạt",
+    "FAIL": "Không đạt",
+    "DAMAGE": "Hư hỏng"
+  },
+  "fields": {
+    "referenceNumber": "Số tham chiếu",
+    "warehouse": "Kho",
+    "supplier": "Nhà cung cấp",
+    "status": "Trạng thái",
+    "plannedArrivalDate": "Ngày dự kiến nhận",
+    "receivedDate": "Ngày nhận",
+    "note": "Ghi chú",
+    "items": "Danh sách dòng",
+    "productList": "Danh sách vật tư",
+    "inboundInfo": "Thông tin phiếu nhập",
+    "action": "Thao tác",
+    "product": "Sản phẩm",
+    "uom": "ĐVT",
+    "plannedQuantity": "SL kế hoạch",
+    "receivedQuantity": "SL đã nhận",
+    "batchNumber": "Số lô",
+    "expiryDate": "Hạn dùng",
+    "lineItem": "Dòng hàng",
+    "receiveQuantity": "SL nhận",
+    "lpnNumber": "Số LPN",
+    "stagingLocation": "Vị trí staging",
+    "lpnId": "Mã LPN",
+    "qcResult": "Kết quả QC",
+    "location": "Vị trí",
+    "reason": "Lý do",
+    "targetLocation": "Vị trí đích"
+  },
+  "placeholders": {
+    "referenceNumber": "Số tham chiếu (tuỳ chọn)",
+    "lpnNumber": "Để trống để tự sinh",
+    "product": "Chọn sản phẩm",
+    "selectProductFirst": "Chọn sản phẩm trước",
+    "selectUom": "Chọn đơn vị tính",
+    "quantity": "Nhập số lượng",
+    "batchNumber": "Nhập số lô",
+    "expiryDate": "Chọn hạn dùng"
+  },
+  "hints": {
+    "lpnId": "Nhập UUID LPN sau khi nhận hàng hoặc từ thao tác kho"
+  },
+  "labels": {
+    "qcStatus": "Trạng thái QC LPN: {{status}}",
+    "baseUom": "ĐVT cơ bản"
+  },
+  "actions": {
+    "create": "Tạo phiếu nhập",
+    "addLine": "Thêm dòng",
+    "startReceiving": "Bắt đầu nhận",
+    "receiveLine": "Nhận dòng",
+    "receive": "Nhận",
+    "qc": "QC",
+    "submitQc": "Gửi QC",
+    "putaway": "Cất hàng",
+    "suggest": "Gợi ý",
+    "useLocation": "Chọn",
+    "confirmPutaway": "Xác nhận cất",
+    "complete": "Hoàn thành",
+    "cancel": "Hủy phiếu"
+  },
+  "confirm": {
+    "cancel": "Hủy phiếu nhập này?"
+  },
+  "validation": {
+    "warehouseRequired": "Vui lòng chọn kho",
+    "itemsRequired": "Thêm ít nhất một dòng hàng",
+    "productRequired": "Vui lòng chọn sản phẩm",
+    "uomRequired": "Vui lòng chọn đơn vị tính",
+    "quantityRequired": "Vui lòng nhập số lượng",
+    "lineRequired": "Vui lòng chọn dòng hàng",
+    "quantityExceedsRemaining": "Số lượng không được vượt quá {{max}} còn lại",
+    "lpnIdRequired": "Vui lòng nhập mã LPN",
+    "qcResultRequired": "Vui lòng chọn kết quả QC",
+    "locationRequired": "Vui lòng chọn vị trí đích"
+  },
+  "messages": {
+    "createSuccess": "Tạo phiếu nhập thành công",
+    "createError": "Tạo phiếu nhập thất bại",
+    "loadDetailError": "Không tải được chi tiết phiếu nhập",
+    "startReceivingSuccess": "Đã bắt đầu nhận hàng",
+    "startReceivingError": "Không thể bắt đầu nhận hàng",
+    "receiveSuccess": "Nhận dòng thành công",
+    "receiveError": "Nhận dòng thất bại",
+    "qcSuccess": "Gửi QC thành công",
+    "qcError": "Gửi QC thất bại",
+    "suggestError": "Không lấy được gợi ý cất hàng",
+    "putawaySuccess": "Xác nhận cất hàng thành công",
+    "putawayError": "Xác nhận cất hàng thất bại",
+    "completeSuccess": "Hoàn thành phiếu nhập",
+    "completeError": "Hoàn thành phiếu nhập thất bại",
+    "cancelSuccess": "Đã hủy phiếu nhập",
+    "cancelError": "Hủy phiếu nhập thất bại"
+  }
+}

@@ -42,6 +42,14 @@ export const PERMISSION_CODES = {
     CREATE: 'SETTING_CARRIER.CREATE',
     UPDATE: 'SETTING_CARRIER.UPDATE',
   },
+  INBOUND: {
+    VIEW: 'INBOUND.VIEW',
+    CREATE: 'INBOUND.CREATE',
+    RECEIVE: 'INBOUND.RECEIVE',
+    QC: 'INBOUND.QC',
+    PUTAWAY: 'INBOUND.PUTAWAY',
+    CANCEL: 'INBOUND.CANCEL',
+  },
 } as const;
 
 export function checkPermission(code: string): boolean {

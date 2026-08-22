@@ -15,6 +15,7 @@
         "supplier": "Supplier",
         "customer": "Customer",
         "carrier": "Carrier",
+        "inbound": "Inbound",
         "access": "Access Demo",
         "accessMode": "Access Mode",
         "pageControl": "Page Control",

@@ -1,0 +1,114 @@
+{
+  "title": "Inbound Orders",
+  "createTitle": "Create inbound order",
+  "detailTitle": "Inbound detail",
+  "receiveTitle": "Receive line",
+  "qcTitle": "Quality check (QC)",
+  "putawayTitle": "Putaway",
+  "status": {
+    "PLANNED": "Planned",
+    "RECEIVING": "Receiving",
+    "RECEIVED": "Received",
+    "PUTAWAY": "Putaway",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled"
+  },
+  "qcResult": {
+    "PASS": "Pass",
+    "FAIL": "Fail",
+    "DAMAGE": "Damage"
+  },
+  "fields": {
+    "referenceNumber": "Reference no.",
+    "warehouse": "Warehouse",
+    "supplier": "Supplier",
+    "status": "Status",
+    "plannedArrivalDate": "Planned arrival",
+    "receivedDate": "Received date",
+    "note": "Note",
+    "items": "Line items",
+    "productList": "Product lines",
+    "inboundInfo": "Inbound information",
+    "action": "Action",
+    "product": "Product",
+    "uom": "UOM",
+    "plannedQuantity": "Planned qty",
+    "receivedQuantity": "Received qty",
+    "batchNumber": "Batch no.",
+    "expiryDate": "Expiry date",
+    "lineItem": "Line item",
+    "receiveQuantity": "Receive qty",
+    "lpnNumber": "LPN number",
+    "stagingLocation": "Staging location",
+    "lpnId": "LPN ID",
+    "qcResult": "QC result",
+    "location": "Location",
+    "reason": "Reason",
+    "targetLocation": "Target location"
+  },
+  "placeholders": {
+    "referenceNumber": "Optional reference number",
+    "lpnNumber": "Leave empty to auto-generate",
+    "product": "Select product",
+    "selectProductFirst": "Select a product first",
+    "selectUom": "Select UOM",
+    "quantity": "Enter quantity",
+    "batchNumber": "Enter batch number",
+    "expiryDate": "Select expiry date"
+  },
+  "hints": {
+    "lpnId": "Enter the LPN UUID from receiving or warehouse operations"
+  },
+  "labels": {
+    "qcStatus": "LPN QC status: {{status}}",
+    "baseUom": "Base UOM"
+  },
+  "actions": {
+    "create": "Create inbound",
+    "addLine": "Add line",
+    "startReceiving": "Start receiving",
+    "receiveLine": "Receive line",
+    "receive": "Receive",
+    "qc": "QC",
+    "submitQc": "Submit QC",
+    "putaway": "Putaway",
+    "suggest": "Suggest",
+    "useLocation": "Use",
+    "confirmPutaway": "Confirm putaway",
+    "complete": "Complete",
+    "cancel": "Cancel inbound"
+  },
+  "confirm": {
+    "cancel": "Cancel this inbound order?"
+  },
+  "validation": {
+    "warehouseRequired": "Warehouse is required",
+    "itemsRequired": "Add at least one line item",
+    "productRequired": "Product is required",
+    "uomRequired": "UOM is required",
+    "quantityRequired": "Quantity is required",
+    "lineRequired": "Select a line item",
+    "quantityExceedsRemaining": "Quantity cannot exceed remaining {{max}}",
+    "lpnIdRequired": "LPN ID is required",
+    "qcResultRequired": "QC result is required",
+    "locationRequired": "Target location is required"
+  },
+  "messages": {
+    "createSuccess": "Inbound order created",
+    "createError": "Failed to create inbound order",
+    "loadDetailError": "Failed to load inbound detail",
+    "startReceivingSuccess": "Receiving started",
+    "startReceivingError": "Failed to start receiving",
+    "receiveSuccess": "Line received",
+    "receiveError": "Failed to receive line",
+    "qcSuccess": "QC submitted",
+    "qcError": "Failed to submit QC",
+    "suggestError": "Failed to get putaway suggestions",
+    "putawaySuccess": "Putaway confirmed",
+    "putawayError": "Failed to confirm putaway",
+    "completeSuccess": "Inbound completed",
+    "completeError": "Failed to complete inbound",
+    "cancelSuccess": "Inbound cancelled",
+    "cancelError": "Failed to cancel inbound"
+  }
+}
