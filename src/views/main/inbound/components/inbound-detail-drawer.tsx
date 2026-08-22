@@ -2,6 +2,7 @@ import {
   CheckCircleOutlined,
   CloseCircleOutlined,
   InboxOutlined,
+  PrinterOutlined,
   SafetyCertificateOutlined,
   SwapOutlined,
 } from '@ant-design/icons';
@@ -10,8 +11,10 @@ import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { inboundApi } from '~/api/inbound';
-import type { InboundItemType, InboundType, InboundStatus, type InboundStatusType } from '~/api/inbound/types';
+import { InboundStatus } from '~/api/inbound/types';
+import type { InboundItemType, InboundType, InboundStatusType } from '~/api/inbound/types';
 import BaseConfirmButton from '~/components/base-confirm-button';
+import { printInboundDetail } from '../utils/inbound-print';
 import { PutawayModal } from './putaway-modal';
 import { QcModal } from './qc-modal';
 import { ReceiveLineModal } from './receive-line-modal';
@@ -210,6 +213,12 @@ export const InboundDetailDrawer = ({
                   {t('inbound.actions.complete')}
                 </Button>
               )}
+              <Button
+                icon={<PrinterOutlined />}
+                onClick={() => detail && printInboundDetail(detail, t('inbound.detailTitle'))}
+              >
+                {t('inbound.actions.print')}
+              </Button>
               {canCancel && (
                 <BaseConfirmButton
                   icon={<CloseCircleOutlined />}
@@ -262,7 +271,23 @@ export const InboundDetailDrawer = ({
               pagination={false}
               dataSource={detail.items ?? []}
               columns={itemColumns}
+              className="mb-4"
             />
+
+            <Descriptions bordered size="small" column={2} title={t('inbound.audit.title')}>
+              <Descriptions.Item label={t('inbound.audit.createdDate')}>
+                {detail.createdDate ? new Date(detail.createdDate).toLocaleString() : '-'}
+              </Descriptions.Item>
+              <Descriptions.Item label={t('inbound.audit.updatedDate')}>
+                {detail.updatedDate ? new Date(detail.updatedDate).toLocaleString() : '-'}
+              </Descriptions.Item>
+              <Descriptions.Item label={t('inbound.audit.createdBy')}>
+                {detail.createdBy || '-'}
+              </Descriptions.Item>
+              <Descriptions.Item label={t('inbound.audit.updatedBy')}>
+                {detail.updatedBy || '-'}
+              </Descriptions.Item>
+            </Descriptions>
           </>
         )}
       </Drawer>

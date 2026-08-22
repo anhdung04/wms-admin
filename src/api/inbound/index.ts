@@ -9,6 +9,7 @@ import type {
   QcInboundReq,
   ReceiveInboundLineReq,
   SuggestPutawayRes,
+  UpdateInboundReq,
 } from './types';
 
 export * from './types';
@@ -18,6 +19,7 @@ const BASE = 'api/client/inbound';
 const ENDPOINT = {
   LIST: BASE,
   CREATE: BASE,
+  UPDATE: (id: string) => `${BASE}/${id}`,
   DETAIL: (id: string) => `${BASE}/${id}`,
   START_RECEIVING: (id: string) => `${BASE}/${id}/start-receiving`,
   RECEIVE_LINE: (id: string) => `${BASE}/${id}/receive-line`,
@@ -37,6 +39,11 @@ class InboundApi {
   create = (body: CreateInboundReq) =>
     rootApiConnector
       .post<InboundType>(ENDPOINT.CREATE, body)
+      .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<InboundType>;
+
+  update = (id: string, body: UpdateInboundReq) =>
+    rootApiConnector
+      .patch<InboundType>(ENDPOINT.UPDATE(id), body)
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<InboundType>;
 
   detail = (id: string) =>

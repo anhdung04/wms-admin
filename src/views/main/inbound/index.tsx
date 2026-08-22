@@ -1,4 +1,4 @@
-import { EyeOutlined, PlusOutlined } from '@ant-design/icons';
+import { EditOutlined, EyeOutlined, PlusOutlined } from '@ant-design/icons';
 import { Button, Space, Tag, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -17,6 +17,7 @@ import BaseTable from '~/components/base-table';
 import { useAccountStore } from '~/store';
 import type { InboundModalsRef } from './components';
 import { InboundModals } from './components';
+import { InboundSummaryBar } from './components/inbound-summary-bar';
 import { useInbound } from './hooks/use-inbound';
 
 const statusColor: Record<string, string> = {
@@ -137,7 +138,7 @@ const InboundView = () => {
       title: t('common.action'),
       key: 'action',
       fixed: 'right',
-      width: 80,
+      width: 120,
       render: (_value, record) => (
         <Space>
           {canView && (
@@ -147,6 +148,15 @@ const InboundView = () => {
                 type="primary"
                 icon={<EyeOutlined />}
                 onClick={() => modalsRef.current?.openDetailDrawer(record.id)}
+              />
+            </Tooltip>
+          )}
+          {canCreate && record.status === InboundStatus.PLANNED && (
+            <Tooltip title={t('common.edit')}>
+              <Button
+                size="small"
+                icon={<EditOutlined />}
+                onClick={() => modalsRef.current?.openUpdateModal(record.id)}
               />
             </Tooltip>
           )}
@@ -167,6 +177,7 @@ const InboundView = () => {
       }
     >
       <BaseFilter filters={filters} isLoading={isLoading} onFilter={handleFilter} onReset={handleFilterReset} />
+      <InboundSummaryBar data={data} total={total} />
       <BaseTable
         tableId="inbound-list"
         data={data}

@@ -1,6 +1,7 @@
 {
   "title": "Inbound Orders",
   "createTitle": "Create inbound order",
+  "updateTitle": "Update inbound order",
   "detailTitle": "Inbound detail",
   "receiveTitle": "Receive line",
   "qcTitle": "Quality check (QC)",
@@ -76,7 +77,26 @@
     "useLocation": "Use",
     "confirmPutaway": "Confirm putaway",
     "complete": "Complete",
-    "cancel": "Cancel inbound"
+    "cancel": "Cancel inbound",
+    "print": "Print"
+  },
+  "summary": {
+    "total": "Total records"
+  },
+  "audit": {
+    "title": "Audit trail",
+    "createdDate": "Created at",
+    "updatedDate": "Updated at",
+    "createdBy": "Created by",
+    "updatedBy": "Updated by"
+  },
+  "import": {
+    "downloadTemplate": "Download CSV template",
+    "importCsv": "Import CSV lines",
+    "empty": "No valid rows found in the file",
+    "noValidRows": "No lines matched products by SKU",
+    "skippedSkus": "Skipped unknown SKUs: {{skus}}",
+    "success": "Imported {{count}} line(s)"
   },
   "confirm": {
     "cancel": "Cancel this inbound order?"
@@ -96,6 +116,8 @@
   "messages": {
     "createSuccess": "Inbound order created",
     "createError": "Failed to create inbound order",
+    "updateSuccess": "Inbound order updated",
+    "updateError": "Failed to update inbound order",
     "loadDetailError": "Failed to load inbound detail",
     "startReceivingSuccess": "Receiving started",
     "startReceivingError": "Failed to start receiving",

@@ -1,4 +1,4 @@
-import { DeleteOutlined, PlusOutlined, SaveOutlined, ShoppingCartOutlined } from '@ant-design/icons';
+import { DeleteOutlined, DownloadOutlined, PlusOutlined, SaveOutlined, ShoppingCartOutlined, UploadOutlined } from '@ant-design/icons';
 import {
   Badge,
   Button,
@@ -14,6 +14,7 @@ import {
   Space,
   Tooltip,
   Typography,
+  Upload,
   message,
 } from 'antd';
 import { useForm } from 'antd/es/form/Form';
@@ -31,6 +32,10 @@ import { CatalogStatus } from '~/api/uom/types';
 import type { UomType } from '~/api/uom/types';
 import { warehouseApi } from '~/api/warehouse';
 import type { WarehouseType } from '~/api/warehouse/types';
+import {
+  downloadInboundLinesTemplate,
+  parseInboundLinesCsv,
+} from '../utils/inbound-import-lines';
 
 const { Text } = Typography;
 
@@ -60,6 +65,10 @@ export const CreateInboundModal = ({ open, onClose, onSuccess }: CreateInboundMo
 
   const uomById = useMemo(() => new Map(uoms.map(uom => [uom.id, uom])), [uoms]);
   const productById = useMemo(() => new Map(products.map(product => [product.id, product])), [products]);
+  const productBySku = useMemo(
+    () => new Map(products.map(product => [product.sku.toLowerCase(), product])),
+    [products],
+  );
 
   const productSelectOptions = useMemo(
     () =>
@@ -181,6 +190,76 @@ export const CreateInboundModal = ({ open, onClose, onSuccess }: CreateInboundMo
       setLineUomOptions(prev => ({ ...prev, [lineIndex]: options }));
     },
     [form, loadUomOptionsForProduct, productById],
+  );
+
+  const resolveUomId = useCallback(
+    (product: ProductType, uomHint?: string) => {
+      if (!uomHint?.trim()) return product.baseUomId;
+      const normalized = uomHint.trim().toLowerCase();
+      const match = uoms.find(
+        uom =>
+          uom.abbreviation?.toLowerCase() === normalized ||
+          uom.name.toLowerCase() === normalized,
+      );
+      return match?.id ?? product.baseUomId;
+    },
+    [uoms],
+  );
+
+  const handleImportCsv = useCallback(
+    async (file: File) => {
+      const text = await file.text();
+      const rows = parseInboundLinesCsv(text);
+      if (!rows.length) {
+        message.warning(t('inbound.import.empty'));
+        return;
+      }
+
+      const imported: Array<Record<string, unknown>> = [];
+      const skipped: string[] = [];
+
+      for (const row of rows) {
+        const product = productBySku.get(row.sku.toLowerCase());
+        if (!product) {
+          skipped.push(row.sku);
+          continue;
+        }
+        imported.push({
+          productId: product.id,
+          uomId: resolveUomId(product, row.uom),
+          plannedQuantity: row.quantity,
+          batchNumber: row.batchNumber,
+          expiryDate: row.expiryDate ? dayjs(row.expiryDate) : undefined,
+        });
+      }
+
+      if (!imported.length) {
+        message.error(t('inbound.import.noValidRows'));
+        return;
+      }
+
+      const currentItems = (form.getFieldValue('items') as unknown[]) ?? [];
+      const filteredCurrent = currentItems.filter(item => {
+        const row = item as { productId?: string };
+        return row?.productId;
+      });
+      const nextItems = filteredCurrent.length ? [...filteredCurrent, ...imported] : imported;
+      form.setFieldsValue({ items: nextItems });
+
+      await Promise.all(
+        imported.map((_, offset) => {
+          const lineIndex = (filteredCurrent.length || 0) + offset;
+          const productId = imported[offset].productId as string;
+          return handleProductChange(productId, lineIndex);
+        }),
+      );
+
+      if (skipped.length) {
+        message.warning(t('inbound.import.skippedSkus', { skus: skipped.join(', ') }));
+      }
+      message.success(t('inbound.import.success', { count: imported.length }));
+    },
+    [form, handleProductChange, productBySku, resolveUomId, t],
   );
 
   const handleRemoveLine = useCallback(
@@ -328,6 +407,23 @@ export const CreateInboundModal = ({ open, onClose, onSuccess }: CreateInboundMo
               <ShoppingCartOutlined />
               <span>{t('inbound.fields.productList')}</span>
               {itemsCount > 0 && <Badge count={itemsCount} />}
+            </Space>
+          }
+          extra={
+            <Space wrap>
+              <Button icon={<DownloadOutlined />} onClick={downloadInboundLinesTemplate}>
+                {t('inbound.import.downloadTemplate')}
+              </Button>
+              <Upload
+                accept=".csv,text/csv"
+                showUploadList={false}
+                beforeUpload={file => {
+                  void handleImportCsv(file);
+                  return false;
+                }}
+              >
+                <Button icon={<UploadOutlined />}>{t('inbound.import.importCsv')}</Button>
+              </Upload>
             </Space>
           }
         >

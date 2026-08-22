@@ -1,6 +1,7 @@
 {
   "title": "Nhập kho",
   "createTitle": "Tạo phiếu nhập kho",
+  "updateTitle": "Cập nhật phiếu nhập kho",
   "detailTitle": "Chi tiết phiếu nhập",
   "receiveTitle": "Nhận hàng theo dòng",
   "qcTitle": "Kiểm tra chất lượng (QC)",
@@ -76,7 +77,26 @@
     "useLocation": "Chọn",
     "confirmPutaway": "Xác nhận cất",
     "complete": "Hoàn thành",
-    "cancel": "Hủy phiếu"
+    "cancel": "Hủy phiếu",
+    "print": "In phiếu"
+  },
+  "summary": {
+    "total": "Tổng bản ghi"
+  },
+  "audit": {
+    "title": "Lịch sử thao tác",
+    "createdDate": "Ngày tạo",
+    "updatedDate": "Ngày cập nhật",
+    "createdBy": "Người tạo",
+    "updatedBy": "Người cập nhật"
+  },
+  "import": {
+    "downloadTemplate": "Tải mẫu CSV",
+    "importCsv": "Nhập dòng từ CSV",
+    "empty": "Không tìm thấy dòng hợp lệ trong file",
+    "noValidRows": "Không khớp sản phẩm theo SKU",
+    "skippedSkus": "Bỏ qua SKU không tồn tại: {{skus}}",
+    "success": "Đã nhập {{count}} dòng"
   },
   "confirm": {
     "cancel": "Hủy phiếu nhập này?"
@@ -96,6 +116,8 @@
   "messages": {
     "createSuccess": "Tạo phiếu nhập thành công",
     "createError": "Tạo phiếu nhập thất bại",
+    "updateSuccess": "Cập nhật phiếu nhập thành công",
+    "updateError": "Cập nhật phiếu nhập thất bại",
     "loadDetailError": "Không tải được chi tiết phiếu nhập",
     "startReceivingSuccess": "Đã bắt đầu nhận hàng",
     "startReceivingError": "Không thể bắt đầu nhận hàng",

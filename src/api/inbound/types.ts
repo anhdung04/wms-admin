@@ -82,6 +82,25 @@ export interface CreateInboundReq {
   items: CreateInboundItemReq[];
 }
 
+export interface UpdateInboundItemReq {
+  id?: string;
+  isDeleted?: boolean;
+  productId?: string;
+  uomId?: string;
+  plannedQuantity?: number;
+  batchNumber?: string;
+  expiryDate?: string;
+}
+
+export interface UpdateInboundReq {
+  referenceNumber?: string;
+  warehouseId?: string;
+  supplierId?: string;
+  plannedArrivalDate?: string;
+  note?: string;
+  items: UpdateInboundItemReq[];
+}
+
 export interface ReceiveInboundLineReq {
   inboundItemId: string;
   quantity: number;
