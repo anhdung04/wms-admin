@@ -1,0 +1,54 @@
+{
+  "fields": {
+    "warehouse": "Kho",
+    "product": "Sản phẩm",
+    "location": "Vị trí",
+    "quantity": "Số lượng",
+    "status": "Trạng thái",
+    "batchNumber": "Số lô",
+    "expiryDate": "Hạn sử dụng",
+    "lpn": "LPN",
+    "delta": "Thay đổi số lượng",
+    "toLocation": "Vị trí đích",
+    "moveQuantity": "Số lượng chuyển",
+    "targetStatus": "Trạng thái giữ",
+    "reason": "Lý do",
+    "notes": "Ghi chú"
+  },
+  "status": {
+    "GOOD": "Tốt",
+    "QA_HOLD": "Chờ QC",
+    "DAMAGED": "Hư hỏng"
+  },
+  "actions": {
+    "adjust": "Điều chỉnh",
+    "addStock": "Thêm tồn",
+    "move": "Chuyển vị trí",
+    "hold": "Giữ hàng",
+    "release": "Giải phóng"
+  },
+  "modals": {
+    "adjustTitle": "Điều chỉnh tồn kho",
+    "addStockTitle": "Thêm tồn kho",
+    "moveTitle": "Chuyển tồn kho",
+    "holdTitle": "Giữ tồn kho",
+    "releaseTitle": "Giải phóng tồn kho"
+  },
+  "messages": {
+    "adjustSuccess": "Điều chỉnh tồn kho thành công",
+    "adjustError": "Điều chỉnh tồn kho thất bại",
+    "moveSuccess": "Chuyển tồn kho thành công",
+    "moveError": "Chuyển tồn kho thất bại",
+    "holdSuccess": "Giữ tồn kho thành công",
+    "holdError": "Giữ tồn kho thất bại",
+    "releaseSuccess": "Giải phóng tồn kho thành công",
+    "releaseError": "Giải phóng tồn kho thất bại",
+    "deltaRequired": "Thay đổi số lượng phải khác 0",
+    "deltaPositiveForNew": "Thêm tồn mới cần số lượng dương"
+  },
+  "hints": {
+    "currentQuantity": "Số lượng hiện tại: {{quantity}}",
+    "moveMax": "Tối đa: {{quantity}}",
+    "deltaNegative": "Dùng số âm để giảm tồn"
+  }
+}
