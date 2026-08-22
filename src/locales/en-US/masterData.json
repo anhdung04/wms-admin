@@ -393,6 +393,50 @@
       "deactivate": "Deactivate this product?"
     }
   },
+  "productPackaging": {
+    "fields": {
+      "product": "Product",
+      "uom": "UOM",
+      "unitsInBaseUom": "Units in base UOM",
+      "barcode": "Barcode",
+      "status": "Status"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "product": "Select product",
+      "uom": "Select UOM",
+      "unitsInBaseUom": "e.g. 12",
+      "barcode": "Enter barcode"
+    },
+    "validation": {
+      "productRequired": "Please select a product",
+      "uomRequired": "Please select a UOM",
+      "unitsInBaseUomRequired": "Please enter units in base UOM",
+      "unitsInBaseUomMin": "Minimum value is 1",
+      "barcodeMax": "Barcode max 255 characters"
+    },
+    "modals": {
+      "createTitle": "Add product packaging",
+      "updateTitle": "Update product packaging"
+    },
+    "messages": {
+      "createSuccess": "Product packaging created",
+      "createError": "Failed to create product packaging",
+      "updateSuccess": "Product packaging updated",
+      "updateError": "Failed to update product packaging"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this product packaging?",
+      "deactivate": "Deactivate this product packaging?"
+    }
+  },
   "supplier": {
     "fields": {
       "code": "Supplier code",

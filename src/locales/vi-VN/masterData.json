@@ -393,6 +393,50 @@
       "deactivate": "Bạn có chắc muốn ngừng sản phẩm này?"
     }
   },
+  "productPackaging": {
+    "fields": {
+      "product": "Sản phẩm",
+      "uom": "Đơn vị tính",
+      "unitsInBaseUom": "Số đơn vị cơ sở",
+      "barcode": "Barcode",
+      "status": "Trạng thái"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "product": "Chọn sản phẩm",
+      "uom": "Chọn đơn vị tính",
+      "unitsInBaseUom": "VD: 12",
+      "barcode": "Nhập barcode"
+    },
+    "validation": {
+      "productRequired": "Vui lòng chọn sản phẩm",
+      "uomRequired": "Vui lòng chọn đơn vị tính",
+      "unitsInBaseUomRequired": "Vui lòng nhập số đơn vị cơ sở",
+      "unitsInBaseUomMin": "Giá trị tối thiểu là 1",
+      "barcodeMax": "Barcode tối đa 255 ký tự"
+    },
+    "modals": {
+      "createTitle": "Thêm quy cách đóng gói",
+      "updateTitle": "Cập nhật quy cách đóng gói"
+    },
+    "messages": {
+      "createSuccess": "Thêm quy cách đóng gói thành công",
+      "createError": "Thêm quy cách đóng gói thất bại",
+      "updateSuccess": "Cập nhật quy cách đóng gói thành công",
+      "updateError": "Cập nhật quy cách đóng gói thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt quy cách đóng gói này?",
+      "deactivate": "Bạn có chắc muốn ngừng quy cách đóng gói này?"
+    }
+  },
   "supplier": {
     "fields": {
       "code": "Mã nhà cung cấp",

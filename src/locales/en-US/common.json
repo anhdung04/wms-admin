@@ -11,6 +11,7 @@
         "uom": "UOM",
         "category": "Category",
         "product": "Product",
+        "productPackaging": "Product Packaging",
         "supplier": "Supplier",
         "customer": "Customer",
         "carrier": "Carrier",

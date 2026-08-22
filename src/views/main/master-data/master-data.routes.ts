@@ -5,6 +5,7 @@ import {
   CarOutlined,
   ClusterOutlined,
   EnvironmentOutlined,
+  InboxOutlined,
   InsertRowAboveOutlined,
   InsertRowLeftOutlined,
   ShopOutlined,
@@ -27,6 +28,7 @@ import {
   LOCATION_PATH,
   MASTER_DATA_PATH,
   PRODUCT_PATH,
+  PRODUCT_PACKAGING_PATH,
   RACK_PATH,
   SUPPLIER_PATH,
   UOM_PATH,
@@ -43,6 +45,7 @@ const LocationView = lazy(() => import('~/views/main/master-data/location'));
 const UomView = lazy(() => import('~/views/main/master-data/uom'));
 const CategoryView = lazy(() => import('~/views/main/master-data/category'));
 const ProductView = lazy(() => import('~/views/main/master-data/product'));
+const ProductPackagingView = lazy(() => import('~/views/main/master-data/product-packaging'));
 const SupplierView = lazy(() => import('~/views/main/master-data/supplier'));
 const CustomerView = lazy(() => import('~/views/main/master-data/customer'));
 const CarrierView = lazy(() => import('~/views/main/master-data/carrier'));
@@ -136,6 +139,15 @@ const routes: AppRouteRecordRaw[] = [
           keepAlive: false,
           title: $t('common.menu.product'),
           icon: createElement(ShoppingOutlined),
+        },
+      },
+      {
+        path: PRODUCT_PACKAGING_PATH,
+        Component: ProductPackagingView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.productPackaging'),
+          icon: createElement(InboxOutlined),
         },
       },
       {
