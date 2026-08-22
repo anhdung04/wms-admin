@@ -167,5 +167,97 @@
       "activate": "Activate this rack?",
       "deactivate": "Deactivate this rack?"
     }
+  },
+  "level": {
+    "fields": {
+      "code": "Level code",
+      "name": "Level name",
+      "rack": "Rack",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. L-01",
+      "name": "Enter level name",
+      "rack": "Select rack"
+    },
+    "validation": {
+      "codeRequired": "Level code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Level name is required",
+      "rackRequired": "Rack is required"
+    },
+    "modals": {
+      "createTitle": "Create level",
+      "updateTitle": "Update level"
+    },
+    "messages": {
+      "createSuccess": "Level created",
+      "createError": "Failed to create level",
+      "updateSuccess": "Level updated",
+      "updateError": "Failed to update level"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this level?",
+      "deactivate": "Deactivate this level?"
+    }
+  },
+  "location": {
+    "fields": {
+      "code": "Location code",
+      "name": "Location name",
+      "level": "Level",
+      "warehouse": "Warehouse",
+      "locationType": "Location type",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "locationType": {
+      "STORAGE": "Storage",
+      "STAGING": "Staging",
+      "DOCK": "Dock"
+    },
+    "placeholders": {
+      "code": "e.g. A_01_01_01",
+      "name": "Enter location name",
+      "level": "Select level",
+      "locationType": "Select location type"
+    },
+    "validation": {
+      "codeRequired": "Location code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Location name is required",
+      "levelRequired": "Level is required"
+    },
+    "modals": {
+      "createTitle": "Create location",
+      "updateTitle": "Update location"
+    },
+    "messages": {
+      "createSuccess": "Location created",
+      "createError": "Failed to create location",
+      "updateSuccess": "Location updated",
+      "updateError": "Failed to update location"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this location?",
+      "deactivate": "Deactivate this location?"
+    }
   }
 }

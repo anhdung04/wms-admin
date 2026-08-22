@@ -6,6 +6,8 @@
         "zone": "Zone",
         "aisle": "Aisle",
         "rack": "Rack",
+        "level": "Level",
+        "location": "Location",
         "access": "Access Demo",
         "accessMode": "Access Mode",
         "pageControl": "Page Control",

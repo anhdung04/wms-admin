@@ -6,6 +6,8 @@
         "zone": "Khu vực",
         "aisle": "Lối đi",
         "rack": "Kệ",
+        "level": "Tầng",
+        "location": "Vị trí",
         "access": "Demo Truy cập",
         "accessMode": "Chế độ Truy cập",
         "pageControl": "Kiểm soát Trang",

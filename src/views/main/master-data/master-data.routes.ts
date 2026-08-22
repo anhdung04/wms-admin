@@ -2,7 +2,9 @@ import {
   ApartmentOutlined,
   BookOutlined,
   ClusterOutlined,
+  EnvironmentOutlined,
   InsertRowAboveOutlined,
+  InsertRowLeftOutlined,
   ShopOutlined,
 } from '@ant-design/icons';
 import { createElement, lazy } from 'react';
@@ -10,12 +12,22 @@ import { ContainerLayout } from '~/layout';
 import { $t } from '~/locales';
 import type { AppRouteRecordRaw } from '~/router/types';
 import { MAIN_MENU_ORDER } from '../main-menu.order';
-import { AISLE_PATH, MASTER_DATA_PATH, RACK_PATH, WAREHOUSE_PATH, ZONE_PATH } from './master-data.path';
+import {
+  AISLE_PATH,
+  LEVEL_PATH,
+  LOCATION_PATH,
+  MASTER_DATA_PATH,
+  RACK_PATH,
+  WAREHOUSE_PATH,
+  ZONE_PATH,
+} from './master-data.path';
 
 const WarehouseView = lazy(() => import('~/views/main/master-data/warehouse'));
 const ZoneView = lazy(() => import('~/views/main/master-data/zone'));
 const AisleView = lazy(() => import('~/views/main/master-data/aisle'));
 const RackView = lazy(() => import('~/views/main/master-data/rack'));
+const LevelView = lazy(() => import('~/views/main/master-data/level'));
+const LocationView = lazy(() => import('~/views/main/master-data/location'));
 
 const routes: AppRouteRecordRaw[] = [
   {
@@ -61,6 +73,24 @@ const routes: AppRouteRecordRaw[] = [
           keepAlive: false,
           title: $t('common.menu.rack'),
           icon: createElement(InsertRowAboveOutlined),
+        },
+      },
+      {
+        path: LEVEL_PATH,
+        Component: LevelView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.level'),
+          icon: createElement(InsertRowLeftOutlined),
+        },
+      },
+      {
+        path: LOCATION_PATH,
+        Component: LocationView,
+        handle: {
+          keepAlive: false,
+          title: $t('common.menu.location'),
+          icon: createElement(EnvironmentOutlined),
         },
       },
     ],

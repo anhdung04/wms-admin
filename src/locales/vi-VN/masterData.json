@@ -167,5 +167,97 @@
       "activate": "Bạn có chắc muốn kích hoạt kệ này?",
       "deactivate": "Bạn có chắc muốn ngừng kệ này?"
     }
+  },
+  "level": {
+    "fields": {
+      "code": "Mã tầng",
+      "name": "Tên tầng",
+      "rack": "Kệ",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: L-01",
+      "name": "Nhập tên tầng",
+      "rack": "Chọn kệ"
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã tầng",
+      "codePattern": "Mã tầng chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên tầng",
+      "rackRequired": "Vui lòng chọn kệ"
+    },
+    "modals": {
+      "createTitle": "Thêm tầng",
+      "updateTitle": "Cập nhật tầng"
+    },
+    "messages": {
+      "createSuccess": "Thêm tầng thành công",
+      "createError": "Thêm tầng thất bại",
+      "updateSuccess": "Cập nhật tầng thành công",
+      "updateError": "Cập nhật tầng thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt tầng này?",
+      "deactivate": "Bạn có chắc muốn ngừng tầng này?"
+    }
+  },
+  "location": {
+    "fields": {
+      "code": "Mã vị trí",
+      "name": "Tên vị trí",
+      "level": "Tầng",
+      "warehouse": "Kho",
+      "locationType": "Loại vị trí",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "locationType": {
+      "STORAGE": "Lưu trữ",
+      "STAGING": "Staging",
+      "DOCK": "Dock"
+    },
+    "placeholders": {
+      "code": "VD: A_01_01_01",
+      "name": "Nhập tên vị trí",
+      "level": "Chọn tầng",
+      "locationType": "Chọn loại vị trí"
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã vị trí",
+      "codePattern": "Mã vị trí chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên vị trí",
+      "levelRequired": "Vui lòng chọn tầng"
+    },
+    "modals": {
+      "createTitle": "Thêm vị trí",
+      "updateTitle": "Cập nhật vị trí"
+    },
+    "messages": {
+      "createSuccess": "Thêm vị trí thành công",
+      "createError": "Thêm vị trí thất bại",
+      "updateSuccess": "Cập nhật vị trí thành công",
+      "updateError": "Cập nhật vị trí thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt vị trí này?",
+      "deactivate": "Bạn có chắc muốn ngừng vị trí này?"
+    }
   }
 }
