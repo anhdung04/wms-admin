@@ -12,7 +12,6 @@
         "category": "Category",
         "product": "Product",
         "productPackaging": "Product Packaging",
-        "inventory": "Inventory",
         "supplier": "Supplier",
         "customer": "Customer",
         "carrier": "Carrier",

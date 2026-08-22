@@ -42,12 +42,6 @@ export const PERMISSION_CODES = {
     CREATE: 'SETTING_CARRIER.CREATE',
     UPDATE: 'SETTING_CARRIER.UPDATE',
   },
-  INVENTORY: {
-    VIEW: 'INVENTORY.VIEW',
-    ADJUST: 'INVENTORY.ADJUST',
-    MOVE: 'INVENTORY.MOVE',
-    HOLD: 'INVENTORY.HOLD',
-  },
 } as const;
 
 export function checkPermission(code: string): boolean {
