@@ -43,6 +43,10 @@
     "stagingLocation": "Staging location",
     "lpnId": "LPN ID",
     "qcResult": "QC result",
+    "qcStatusLabel": "QC status",
+    "taskStatus": "Putaway status",
+    "fromLocation": "From location",
+    "quantity": "Quantity",
     "location": "Location",
     "reason": "Reason",
     "targetLocation": "Target location"
@@ -55,10 +59,26 @@
     "selectUom": "Select UOM",
     "quantity": "Enter quantity",
     "batchNumber": "Enter batch number",
-    "expiryDate": "Select expiry date"
+    "expiryDate": "Select expiry date",
+    "selectLpn": "Select LPN"
   },
   "hints": {
-    "lpnId": "Enter the LPN UUID from receiving or warehouse operations"
+    "lpnId": "Enter the LPN UUID from receiving or warehouse operations",
+    "lpnSelect": "Pick an LPN from the task list below or enter UUID manually"
+  },
+  "putawayTasks": {
+    "title": "LPN / Putaway tasks"
+  },
+  "qcStatus": {
+    "PENDING": "Pending QC",
+    "PASSED": "QC passed",
+    "FAILED": "QC failed",
+    "DAMAGED": "Damaged"
+  },
+  "putawayTaskStatus": {
+    "PENDING": "Pending putaway",
+    "COMPLETED": "Put away",
+    "CANCELLED": "Cancelled"
   },
   "labels": {
     "qcStatus": "LPN QC status: {{status}}",

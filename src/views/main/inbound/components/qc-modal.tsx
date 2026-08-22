@@ -1,28 +1,43 @@
 import { SaveOutlined } from '@ant-design/icons';
 import { Button, Form, Input, Modal, Select, Space, message } from 'antd';
 import { useForm } from 'antd/es/form/Form';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { inboundApi } from '~/api/inbound';
 import type { InboundType } from '~/api/inbound/types';
 import { QcResult } from '~/api/inbound/types';
+import {
+  formatPutawayTaskLabel,
+  getPendingQcTasks,
+} from '../utils/putaway-task-options';
 
 interface QcModalProps {
   open: boolean;
   inbound: InboundType | null;
+  initialLpnId?: string | null;
   onClose: () => void;
   onSuccess?: (detail: InboundType) => void;
 }
 
-export const QcModal = ({ open, inbound, onClose, onSuccess }: QcModalProps) => {
+export const QcModal = ({ open, inbound, initialLpnId, onClose, onSuccess }: QcModalProps) => {
   const { t } = useTranslation();
   const [form] = useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const pendingTasks = useMemo(
+    () => getPendingQcTasks(inbound?.putawayTasks),
+    [inbound?.putawayTasks],
+  );
+
   useEffect(() => {
     if (!open) return;
     form.resetFields();
-  }, [open, form]);
+    const defaultLpnId =
+      initialLpnId ?? (pendingTasks.length === 1 ? pendingTasks[0].lpnId : undefined);
+    if (defaultLpnId) {
+      form.setFieldsValue({ lpnId: defaultLpnId });
+    }
+  }, [open, form, initialLpnId, pendingTasks]);
 
   const handleSubmit = async (values: { lpnId: string; result: string; note?: string }) => {
     if (!inbound) return;
@@ -63,10 +78,22 @@ export const QcModal = ({ open, inbound, onClose, onSuccess }: QcModalProps) => 
         <Form.Item
           name="lpnId"
           label={t('inbound.fields.lpnId')}
-          extra={t('inbound.hints.lpnId')}
+          extra={t('inbound.hints.lpnSelect')}
           rules={[{ required: true, message: t('inbound.validation.lpnIdRequired') }]}
         >
-          <Input />
+          {pendingTasks.length > 0 ? (
+            <Select
+              showSearch
+              optionFilterProp="label"
+              placeholder={t('inbound.placeholders.selectLpn')}
+              options={pendingTasks.map(task => ({
+                value: task.lpnId,
+                label: formatPutawayTaskLabel(task),
+              }))}
+            />
+          ) : (
+            <Input placeholder={t('inbound.hints.lpnId')} />
+          )}
         </Form.Item>
         <Form.Item
           name="result"

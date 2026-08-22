@@ -11,8 +11,8 @@ import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { inboundApi } from '~/api/inbound';
-import { InboundStatus } from '~/api/inbound/types';
-import type { InboundItemType, InboundType, InboundStatusType } from '~/api/inbound/types';
+import { InboundStatus, PutawayTaskStatus, QcStatus } from '~/api/inbound/types';
+import type { InboundItemType, InboundType, InboundStatusType, PutawayTaskType } from '~/api/inbound/types';
 import BaseConfirmButton from '~/components/base-confirm-button';
 import { printInboundDetail } from '../utils/inbound-print';
 import { PutawayModal } from './putaway-modal';
@@ -54,6 +54,17 @@ export const InboundDetailDrawer = ({
   const [receiveOpen, setReceiveOpen] = useState(false);
   const [qcOpen, setQcOpen] = useState(false);
   const [putawayOpen, setPutawayOpen] = useState(false);
+  const [selectedLpnId, setSelectedLpnId] = useState<string | null>(null);
+
+  const openQcModal = (lpnId?: string) => {
+    setSelectedLpnId(lpnId ?? null);
+    setQcOpen(true);
+  };
+
+  const openPutawayModal = (lpnId?: string) => {
+    setSelectedLpnId(lpnId ?? null);
+    setPutawayOpen(true);
+  };
 
   const loadDetail = useCallback(async () => {
     if (!inboundId) return;
@@ -156,6 +167,71 @@ export const InboundDetailDrawer = ({
     },
   ];
 
+  const putawayTaskColumns: ColumnsType<PutawayTaskType> = [
+    {
+      title: t('inbound.fields.lpnNumber'),
+      key: 'lpnNumber',
+      render: (_: unknown, row) => row.lpn?.lpnNumber ?? row.lpnId.slice(0, 8),
+    },
+    {
+      title: t('inbound.fields.product'),
+      key: 'product',
+      render: (_: unknown, row) =>
+        row.inboundItem?.product
+          ? `${row.inboundItem.product.sku} - ${row.inboundItem.product.name}`
+          : row.inboundItemId,
+    },
+    {
+      title: t('inbound.fields.quantity'),
+      dataIndex: 'quantity',
+      key: 'quantity',
+    },
+    {
+      title: t('inbound.fields.fromLocation'),
+      key: 'fromLocation',
+      render: (_: unknown, row) =>
+        row.fromLocation ? `${row.fromLocation.code} - ${row.fromLocation.name}` : row.fromLocationId,
+    },
+    {
+      title: t('inbound.fields.qcStatusLabel'),
+      dataIndex: 'qcStatus',
+      key: 'qcStatus',
+      render: (value: string) => (
+        <Tag>{t(`inbound.qcStatus.${value}`, { defaultValue: value })}</Tag>
+      ),
+    },
+    {
+      title: t('inbound.fields.taskStatus'),
+      dataIndex: 'status',
+      key: 'status',
+      render: (value: string) => (
+        <Tag color={value === PutawayTaskStatus.COMPLETED ? 'success' : 'default'}>
+          {t(`inbound.putawayTaskStatus.${value}`, { defaultValue: value })}
+        </Tag>
+      ),
+    },
+    {
+      title: t('inbound.fields.action'),
+      key: 'action',
+      render: (_: unknown, row) => (
+        <Space size="small">
+          {permissions.qc && row.qcStatus === QcStatus.PENDING && (
+            <Button size="small" type="link" onClick={() => openQcModal(row.lpnId)}>
+              {t('inbound.actions.qc')}
+            </Button>
+          )}
+          {permissions.putaway &&
+            row.qcStatus === QcStatus.PASSED &&
+            row.status === PutawayTaskStatus.PENDING && (
+              <Button size="small" type="link" onClick={() => openPutawayModal(row.lpnId)}>
+                {t('inbound.actions.putaway')}
+              </Button>
+            )}
+        </Space>
+      ),
+    },
+  ];
+
   const canCancel =
     permissions.cancel &&
     detail &&
@@ -199,12 +275,12 @@ export const InboundDetailDrawer = ({
                 </Button>
               )}
               {showQc && (
-                <Button icon={<SafetyCertificateOutlined />} onClick={() => setQcOpen(true)}>
+                <Button icon={<SafetyCertificateOutlined />} onClick={() => openQcModal()}>
                   {t('inbound.actions.qc')}
                 </Button>
               )}
               {showPutaway && (
-                <Button icon={<SwapOutlined />} onClick={() => setPutawayOpen(true)}>
+                <Button icon={<SwapOutlined />} onClick={() => openPutawayModal()}>
                   {t('inbound.actions.putaway')}
                 </Button>
               )}
@@ -274,6 +350,18 @@ export const InboundDetailDrawer = ({
               className="mb-4"
             />
 
+            {(detail.putawayTasks?.length ?? 0) > 0 && (
+              <Table
+                size="small"
+                rowKey="id"
+                pagination={false}
+                title={() => t('inbound.putawayTasks.title')}
+                dataSource={detail.putawayTasks ?? []}
+                columns={putawayTaskColumns}
+                className="mb-4"
+              />
+            )}
+
             <Descriptions bordered size="small" column={2} title={t('inbound.audit.title')}>
               <Descriptions.Item label={t('inbound.audit.createdDate')}>
                 {detail.createdDate ? new Date(detail.createdDate).toLocaleString() : '-'}
@@ -301,13 +389,21 @@ export const InboundDetailDrawer = ({
       <QcModal
         open={qcOpen}
         inbound={detail}
-        onClose={() => setQcOpen(false)}
+        initialLpnId={selectedLpnId}
+        onClose={() => {
+          setQcOpen(false);
+          setSelectedLpnId(null);
+        }}
         onSuccess={handleDetailRefresh}
       />
       <PutawayModal
         open={putawayOpen}
         inbound={detail}
-        onClose={() => setPutawayOpen(false)}
+        initialLpnId={selectedLpnId}
+        onClose={() => {
+          setPutawayOpen(false);
+          setSelectedLpnId(null);
+        }}
         onSuccess={handleDetailRefresh}
       />
     </>

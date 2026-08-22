@@ -43,6 +43,10 @@
     "stagingLocation": "Vị trí staging",
     "lpnId": "Mã LPN",
     "qcResult": "Kết quả QC",
+    "qcStatusLabel": "Trạng thái QC",
+    "taskStatus": "Trạng thái cất",
+    "fromLocation": "Vị trí nguồn",
+    "quantity": "Số lượng",
     "location": "Vị trí",
     "reason": "Lý do",
     "targetLocation": "Vị trí đích"
@@ -55,10 +59,26 @@
     "selectUom": "Chọn đơn vị tính",
     "quantity": "Nhập số lượng",
     "batchNumber": "Nhập số lô",
-    "expiryDate": "Chọn hạn dùng"
+    "expiryDate": "Chọn hạn dùng",
+    "selectLpn": "Chọn LPN"
   },
   "hints": {
-    "lpnId": "Nhập UUID LPN sau khi nhận hàng hoặc từ thao tác kho"
+    "lpnId": "Nhập UUID LPN sau khi nhận hàng hoặc từ thao tác kho",
+    "lpnSelect": "Chọn LPN từ danh sách task bên dưới hoặc nhập UUID thủ công"
+  },
+  "putawayTasks": {
+    "title": "LPN / Task cất hàng"
+  },
+  "qcStatus": {
+    "PENDING": "Chờ QC",
+    "PASSED": "QC đạt",
+    "FAILED": "QC không đạt",
+    "DAMAGED": "Hư hỏng"
+  },
+  "putawayTaskStatus": {
+    "PENDING": "Chờ cất",
+    "COMPLETED": "Đã cất",
+    "CANCELLED": "Đã hủy"
   },
   "labels": {
     "qcStatus": "Trạng thái QC LPN: {{status}}",

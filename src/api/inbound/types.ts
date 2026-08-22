@@ -39,6 +39,59 @@ export interface InboundItemType extends IPrimaryBaseEntity {
   };
 }
 
+export const PutawayTaskStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+} as const;
+
+export type PutawayTaskStatusType =
+  (typeof PutawayTaskStatus)[keyof typeof PutawayTaskStatus];
+
+export const QcStatus = {
+  PENDING: 'PENDING',
+  PASSED: 'PASSED',
+  FAILED: 'FAILED',
+  DAMAGED: 'DAMAGED',
+} as const;
+
+export type QcStatusType = (typeof QcStatus)[keyof typeof QcStatus];
+
+export interface PutawayTaskType extends IPrimaryBaseEntity {
+  inboundId: string;
+  inboundItemId: string;
+  lpnId: string;
+  fromLocationId: string;
+  toLocationId?: string | null;
+  quantity: number;
+  status: PutawayTaskStatusType;
+  qcStatus: QcStatusType;
+  qcNote?: string | null;
+  lpn?: {
+    id: string;
+    lpnNumber: string;
+  };
+  fromLocation?: {
+    id: string;
+    code: string;
+    name: string;
+  };
+  toLocation?: {
+    id: string;
+    code: string;
+    name: string;
+  } | null;
+  inboundItem?: {
+    id: string;
+    productId: string;
+    product?: {
+      id: string;
+      sku: string;
+      name: string;
+    };
+  };
+}
+
 export interface InboundType extends IPrimaryBaseEntity {
   referenceNumber: string;
   warehouseId: string;
@@ -58,6 +111,7 @@ export interface InboundType extends IPrimaryBaseEntity {
     name: string;
   } | null;
   items?: InboundItemType[];
+  putawayTasks?: PutawayTaskType[];
 }
 
 export interface ListInboundReq extends IPageRequest {

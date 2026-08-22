@@ -1,7 +1,7 @@
 import { SaveOutlined, SearchOutlined } from '@ant-design/icons';
 import { Alert, Button, Form, Input, Modal, Select, Space, Table, message } from 'antd';
 import { useForm } from 'antd/es/form/Form';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { inboundApi } from '~/api/inbound';
 import type { InboundType, PutawaySuggestionType, SuggestPutawayRes } from '~/api/inbound/types';
@@ -9,14 +9,26 @@ import { locationApi } from '~/api/location';
 import { LocationTypeEnum } from '~/api/location/types';
 import type { LocationType } from '~/api/location/types';
 
+import {
+  formatPutawayTaskLabel,
+  getReadyPutawayTasks,
+} from '../utils/putaway-task-options';
+
 interface PutawayModalProps {
   open: boolean;
   inbound: InboundType | null;
+  initialLpnId?: string | null;
   onClose: () => void;
   onSuccess?: (detail: InboundType) => void;
 }
 
-export const PutawayModal = ({ open, inbound, onClose, onSuccess }: PutawayModalProps) => {
+export const PutawayModal = ({
+  open,
+  inbound,
+  initialLpnId,
+  onClose,
+  onSuccess,
+}: PutawayModalProps) => {
   const { t } = useTranslation();
   const [form] = useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -25,16 +37,26 @@ export const PutawayModal = ({ open, inbound, onClose, onSuccess }: PutawayModal
   const [suggestMeta, setSuggestMeta] = useState<SuggestPutawayRes | null>(null);
   const [storageLocations, setStorageLocations] = useState<LocationType[]>([]);
 
+  const readyTasks = useMemo(
+    () => getReadyPutawayTasks(inbound?.putawayTasks),
+    [inbound?.putawayTasks],
+  );
+
   useEffect(() => {
     if (!open || !inbound) return;
     form.resetFields();
     setSuggestions([]);
     setSuggestMeta(null);
+    const defaultLpnId =
+      initialLpnId ?? (readyTasks.length === 1 ? readyTasks[0].lpnId : undefined);
+    if (defaultLpnId) {
+      form.setFieldsValue({ lpnId: defaultLpnId });
+    }
     locationApi
       .getOptions({ warehouseId: inbound.warehouseId, locationType: LocationTypeEnum.STORAGE })
       .then(setStorageLocations)
       .catch(() => setStorageLocations([]));
-  }, [open, inbound, form]);
+  }, [open, inbound, form, initialLpnId, readyTasks]);
 
   const handleSuggest = async () => {
     if (!inbound) return;
@@ -100,18 +122,42 @@ export const PutawayModal = ({ open, inbound, onClose, onSuccess }: PutawayModal
         <Form.Item
           name="lpnId"
           label={t('inbound.fields.lpnId')}
-          extra={t('inbound.hints.lpnId')}
+          extra={t('inbound.hints.lpnSelect')}
           rules={[{ required: true, message: t('inbound.validation.lpnIdRequired') }]}
         >
-          <Input.Search
-            enterButton={
-              <Button icon={<SearchOutlined />} loading={isSuggesting}>
-                {t('inbound.actions.suggest')}
-              </Button>
-            }
-            onSearch={handleSuggest}
-          />
+          {readyTasks.length > 0 ? (
+            <Select
+              showSearch
+              optionFilterProp="label"
+              placeholder={t('inbound.placeholders.selectLpn')}
+              options={readyTasks.map(task => ({
+                value: task.lpnId,
+                label: formatPutawayTaskLabel(task),
+              }))}
+              onChange={() => {
+                setSuggestions([]);
+                setSuggestMeta(null);
+              }}
+            />
+          ) : (
+            <Input.Search
+              enterButton={
+                <Button icon={<SearchOutlined />} loading={isSuggesting}>
+                  {t('inbound.actions.suggest')}
+                </Button>
+              }
+              onSearch={handleSuggest}
+            />
+          )}
         </Form.Item>
+
+        {readyTasks.length > 0 && (
+          <Form.Item>
+            <Button icon={<SearchOutlined />} loading={isSuggesting} onClick={() => void handleSuggest()}>
+              {t('inbound.actions.suggest')}
+            </Button>
+          </Form.Item>
+        )}
 
         {suggestMeta && (
           <Alert

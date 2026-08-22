@@ -29,7 +29,7 @@ import dayjs from 'dayjs';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { inboundApi } from '~/api/inbound';
-import type { InboundItemType } from '~/api/inbound/types';
+import type { UpdateInboundItemReq } from '~/api/inbound/types';
 import { productApi } from '~/api/product';
 import type { ProductType } from '~/api/product/types';
 import { productPackagingApi } from '~/api/product-packaging';
@@ -75,6 +75,8 @@ export const UpdateInboundModal = ({
   const [lineUomOptions, setLineUomOptions] = useState<Record<number, SelectOption[]>>({});
   const deletedItemIdsRef = useRef<string[]>([]);
   const uomOptionsCacheRef = useRef<Record<string, SelectOption[]>>({});
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   const watchedItems = Form.useWatch('items', form);
   const itemsCount = watchedItems?.length ?? 0;
@@ -193,18 +195,6 @@ export const UpdateInboundModal = ({
     [form, loadUomOptionsForProduct, productById],
   );
 
-  const hydrateLineFromItem = useCallback(
-    async (item: InboundItemType, lineIndex: number) => {
-      const product = productById.get(item.productId) ?? item.product;
-      if (product && 'baseUomId' in product) {
-        setProductDetails(prev => ({ ...prev, [lineIndex]: product as ProductType }));
-      }
-      const options = await loadUomOptionsForProduct(item.productId);
-      setLineUomOptions(prev => ({ ...prev, [lineIndex]: options }));
-    },
-    [loadUomOptionsForProduct, productById],
-  );
-
   useEffect(() => {
     if (!open || !inboundId) return;
 
@@ -214,8 +204,60 @@ export const UpdateInboundModal = ({
     setLineUomOptions({});
     uomOptionsCacheRef.current = {};
 
+    let cancelled = false;
+
     setLoadingOptions(true);
     setLoadingDetail(true);
+
+    const formatUomLabelLocal = (uomId: string, uomList: UomType[], isBase?: boolean) => {
+      const uom = uomList.find(entry => entry.id === uomId);
+      if (!uom) return uomId;
+      const name = uom.abbreviation || uom.name;
+      return isBase ? `${name} (${t('inbound.labels.baseUom')})` : name;
+    };
+
+    const loadLineUomOptions = async (
+      productId: string,
+      prodList: ProductType[],
+      uomList: UomType[],
+    ) => {
+      const cached = uomOptionsCacheRef.current[productId];
+      if (cached) return cached;
+
+      const product = prodList.find(entry => entry.id === productId);
+      if (!product) return [];
+
+      const options: SelectOption[] = [];
+      const seen = new Set<string>();
+
+      if (product.baseUomId) {
+        options.push({
+          value: product.baseUomId,
+          label: formatUomLabelLocal(product.baseUomId, uomList, true),
+        });
+        seen.add(product.baseUomId);
+      }
+
+      const packagingRes = await productPackagingApi.list({
+        productId,
+        pageIndex: 1,
+        pageSize: 100,
+        status: CatalogStatus.ACTIVE,
+      });
+
+      for (const row of packagingRes.data ?? []) {
+        const uomId = row.uomId;
+        if (!uomId || seen.has(uomId)) continue;
+        options.push({
+          value: uomId,
+          label: row.uom?.abbreviation || row.uom?.name || formatUomLabelLocal(uomId, uomList),
+        });
+        seen.add(uomId);
+      }
+
+      uomOptionsCacheRef.current[productId] = options;
+      return options;
+    };
 
     Promise.all([
       warehouseApi.getOptions(),
@@ -225,6 +267,8 @@ export const UpdateInboundModal = ({
       inboundApi.detail(inboundId),
     ])
       .then(async ([wh, sup, prod, uomList, detail]) => {
+        if (cancelled) return;
+
         setWarehouses(wh);
         setSuppliers(sup);
         setProducts(prod);
@@ -251,20 +295,45 @@ export const UpdateInboundModal = ({
           items: items.length ? items : [{}],
         });
 
+        const nextProductDetails: Record<number, ProductType> = {};
+        const nextLineUomOptions: Record<number, SelectOption[]> = {};
+
         await Promise.all(
-          (detail.items ?? []).map((item, index) => hydrateLineFromItem(item, index)),
+          (detail.items ?? []).map(async (item, index) => {
+            const product =
+              prod.find(entry => entry.id === item.productId) ??
+              (item.product as ProductType | undefined);
+            if (product && 'baseUomId' in product) {
+              nextProductDetails[index] = product;
+            }
+            nextLineUomOptions[index] = await loadLineUomOptions(
+              item.productId,
+              prod,
+              uomList,
+            );
+          }),
         );
+
+        if (cancelled) return;
+        setProductDetails(nextProductDetails);
+        setLineUomOptions(nextLineUomOptions);
       })
       .catch((error: unknown) => {
+        if (cancelled) return;
         const err = error as { message?: string };
         message.error(err?.message || t('inbound.messages.loadDetailError'));
-        onClose();
+        onCloseRef.current();
       })
       .finally(() => {
+        if (cancelled) return;
         setLoadingOptions(false);
         setLoadingDetail(false);
       });
-  }, [open, inboundId, form, hydrateLineFromItem, onClose, t]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [open, inboundId, form, t]);
 
   const handleRemoveLine = useCallback(
     (lineIndex: number, remove: (index: number) => void) => {
@@ -363,9 +432,9 @@ export const UpdateInboundModal = ({
 
     setIsSubmitting(true);
     try {
-      const payloadItems = [
+      const payloadItems: UpdateInboundItemReq[] = [
         ...values.items.map(item => ({
-          id: item.id,
+          ...(item.id ? { id: item.id } : {}),
           productId: item.productId,
           uomId: item.uomId,
           plannedQuantity: item.plannedQuantity,
@@ -374,7 +443,7 @@ export const UpdateInboundModal = ({
         })),
         ...deletedItemIdsRef.current.map(id => ({
           id,
-          isDeleted: true,
+          isDeleted: true as const,
         })),
       ];
 
