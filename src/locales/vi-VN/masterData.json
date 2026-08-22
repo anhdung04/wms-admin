@@ -125,5 +125,47 @@
       "activate": "Bạn có chắc muốn kích hoạt lối đi này?",
       "deactivate": "Bạn có chắc muốn ngừng lối đi này?"
     }
+  },
+  "rack": {
+    "fields": {
+      "code": "Mã kệ",
+      "name": "Tên kệ",
+      "aisle": "Lối đi",
+      "status": "Trạng thái",
+      "search": "Tìm kiếm"
+    },
+    "status": {
+      "ACTIVE": "Hoạt động",
+      "INACTIVE": "Ngừng"
+    },
+    "placeholders": {
+      "code": "VD: R-01",
+      "name": "Nhập tên kệ",
+      "aisle": "Chọn lối đi"
+    },
+    "validation": {
+      "codeRequired": "Vui lòng nhập mã kệ",
+      "codePattern": "Mã kệ chỉ gồm chữ, số và gạch dưới",
+      "nameRequired": "Vui lòng nhập tên kệ",
+      "aisleRequired": "Vui lòng chọn lối đi"
+    },
+    "modals": {
+      "createTitle": "Thêm kệ",
+      "updateTitle": "Cập nhật kệ"
+    },
+    "messages": {
+      "createSuccess": "Thêm kệ thành công",
+      "createError": "Thêm kệ thất bại",
+      "updateSuccess": "Cập nhật kệ thành công",
+      "updateError": "Cập nhật kệ thất bại"
+    },
+    "actions": {
+      "activate": "Kích hoạt",
+      "deactivate": "Ngừng hoạt động"
+    },
+    "confirm": {
+      "activate": "Bạn có chắc muốn kích hoạt kệ này?",
+      "deactivate": "Bạn có chắc muốn ngừng kệ này?"
+    }
   }
 }

@@ -125,5 +125,47 @@
       "activate": "Activate this aisle?",
       "deactivate": "Deactivate this aisle?"
     }
+  },
+  "rack": {
+    "fields": {
+      "code": "Rack code",
+      "name": "Rack name",
+      "aisle": "Aisle",
+      "status": "Status",
+      "search": "Search"
+    },
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    },
+    "placeholders": {
+      "code": "e.g. R-01",
+      "name": "Enter rack name",
+      "aisle": "Select aisle"
+    },
+    "validation": {
+      "codeRequired": "Rack code is required",
+      "codePattern": "Code may only contain letters, numbers, and underscore",
+      "nameRequired": "Rack name is required",
+      "aisleRequired": "Aisle is required"
+    },
+    "modals": {
+      "createTitle": "Create rack",
+      "updateTitle": "Update rack"
+    },
+    "messages": {
+      "createSuccess": "Rack created",
+      "createError": "Failed to create rack",
+      "updateSuccess": "Rack updated",
+      "updateError": "Failed to update rack"
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate"
+    },
+    "confirm": {
+      "activate": "Activate this rack?",
+      "deactivate": "Deactivate this rack?"
+    }
   }
 }

@@ -5,6 +5,7 @@
         "warehouse": "Kho",
         "zone": "Khu vực",
         "aisle": "Lối đi",
+        "rack": "Kệ",
         "access": "Demo Truy cập",
         "accessMode": "Chế độ Truy cập",
         "pageControl": "Kiểm soát Trang",

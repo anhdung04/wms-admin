@@ -5,6 +5,7 @@
         "warehouse": "Warehouse",
         "zone": "Zone",
         "aisle": "Aisle",
+        "rack": "Rack",
         "access": "Access Demo",
         "accessMode": "Access Mode",
         "pageControl": "Page Control",
