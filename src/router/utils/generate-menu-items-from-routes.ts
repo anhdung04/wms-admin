@@ -15,10 +15,23 @@ const allBasicIcons: { [key: string]: any } = basicIcons;
  * Generate menu items array based on route list
  *
  * @param routeList Route list, type is AppRouteRecordRaw array
+ * @param canAccess Optional filter function: receives route path, returns true if user can access
  * @returns Returns menu items array, array element type is MenuItemType
  */
-export function generateMenuItemsFromRoutes(routeList: AppRouteRecordRaw[]) {
+export function generateMenuItemsFromRoutes(
+  routeList: AppRouteRecordRaw[],
+  canAccess?: (path: string) => boolean,
+) {
   return routeList.reduce<MenuItemType[]>((acc, item) => {
+    if (item?.handle?.hideInMenu) {
+      return acc;
+    }
+
+    // Hide leaf routes the user has no permission to access
+    if (canAccess && item.path && !canAccess(item.path)) {
+      return acc;
+    }
+
     const label = item.handle?.title;
     const externalLink = item?.handle?.externalLink;
     const iconName = item?.handle?.icon;
@@ -57,12 +70,16 @@ export function generateMenuItemsFromRoutes(routeList: AppRouteRecordRaw[]) {
       // Filter out non-home pages and routes that should not be displayed in the menu
       const noIndexRoute = item.children.filter(route => !route.index && !route?.handle?.hideInMenu);
       if (noIndexRoute.length > 0) {
-        menuItem.children = generateMenuItemsFromRoutes(noIndexRoute);
+        const filteredChildren = generateMenuItemsFromRoutes(noIndexRoute, canAccess);
+        if (filteredChildren.length > 0) {
+          menuItem.children = filteredChildren;
+        } else {
+          // All children were filtered out — hide this parent group too
+          return acc;
+        }
       }
     }
-    if (item?.handle?.hideInMenu) {
-      return acc;
-    }
+
     return [...acc, menuItem];
   }, []);
 }
