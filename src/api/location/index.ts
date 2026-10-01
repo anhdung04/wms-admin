@@ -1,6 +1,6 @@
-import { apiHelper } from '~/common/helpers/api.helper';
-import { http } from '~/common/helpers/http.helper';
-import { BaseApi } from '../base-api';
+import { rootApiConnector } from '~/connectors';
+import { apiHelper } from '../@common/api.helper';
+import type { IPageResponse } from '../@common';
 import type {
   CreateLocationReq,
   ListLocationReq,
@@ -9,49 +9,49 @@ import type {
 } from './types';
 import { LocationStatus } from './types';
 
+export * from './types';
+
+const BASE = 'api/client/locations';
+
 const ENDPOINT = {
-  LIST: '/api/v1/locations',
-  CREATE: '/api/v1/locations',
-  DETAIL: (id: string) => `/api/v1/locations/${id}`,
-  UPDATE: (id: string) => `/api/v1/locations/${id}`,
-  ACTIVE: (id: string) => `/api/v1/locations/${id}/active`,
-  INACTIVE: (id: string) => `/api/v1/locations/${id}/inactive`,
+  LIST: BASE,
+  CREATE: BASE,
+  DETAIL: (id: string) => `${BASE}/${id}`,
+  UPDATE: (id: string) => `${BASE}/${id}`,
+  ACTIVE: (id: string) => `${BASE}/active/${id}`,
+  INACTIVE: (id: string) => `${BASE}/inactive/${id}`,
 };
 
-class LocationApi extends BaseApi {
-  list = async (params: ListLocationReq) => {
-    return this.paginate<LocationType>(ENDPOINT.LIST, params);
-  };
+class LocationApi {
+  list = (params: ListLocationReq) =>
+    rootApiConnector
+      .get<IPageResponse<LocationType>>(ENDPOINT.LIST, params)
+      .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<IPageResponse<LocationType>>;
 
-  create = async (body: CreateLocationReq) => {
-    return http
-      .post<LocationType>(ENDPOINT.CREATE, apiHelper.pipeCamelCaseToSnakeCase(body))
+  create = (body: CreateLocationReq) =>
+    rootApiConnector
+      .post<LocationType>(ENDPOINT.CREATE, body)
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<LocationType>;
-  };
 
-  detail = async (id: string) => {
-    return http
+  detail = (id: string) =>
+    rootApiConnector
       .get<LocationType>(ENDPOINT.DETAIL(id))
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<LocationType>;
-  };
 
-  update = async (id: string, body: UpdateLocationReq) => {
-    return http
-      .put<LocationType>(ENDPOINT.UPDATE(id), apiHelper.pipeCamelCaseToSnakeCase(body))
+  update = ({ id, ...body }: UpdateLocationReq) =>
+    rootApiConnector
+      .patch<LocationType>(ENDPOINT.UPDATE(id), body)
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<LocationType>;
-  };
 
-  active = async (id: string) => {
-    return http
+  active = (id: string) =>
+    rootApiConnector
       .post<LocationType>(ENDPOINT.ACTIVE(id))
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<LocationType>;
-  };
 
-  inactive = async (id: string) => {
-    return http
+  inactive = (id: string) =>
+    rootApiConnector
       .post<LocationType>(ENDPOINT.INACTIVE(id))
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<LocationType>;
-  };
 
   getOptions = async (params?: {
     levelId?: string;
