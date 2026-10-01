@@ -1,46 +1,57 @@
-import { useAccountStore } from '~/store';
-
-/** Permission codes aligned with wms_api PERMISSION_CODES */
 export const PERMISSION_CODES = {
   SETTING_WAREHOUSE: {
-    VIEW: 'SETTING_WAREHOUSE.VIEW',
     CREATE: 'SETTING_WAREHOUSE.CREATE',
     UPDATE: 'SETTING_WAREHOUSE.UPDATE',
   },
+  SETTING_ZONE: {
+    CREATE: 'SETTING_ZONE.CREATE',
+    UPDATE: 'SETTING_ZONE.UPDATE',
+  },
+  SETTING_AISLE: {
+    CREATE: 'SETTING_AISLE.CREATE',
+    UPDATE: 'SETTING_AISLE.UPDATE',
+  },
+  SETTING_RACK: {
+    CREATE: 'SETTING_RACK.CREATE',
+    UPDATE: 'SETTING_RACK.UPDATE',
+  },
+  SETTING_LEVEL: {
+    CREATE: 'SETTING_LEVEL.CREATE',
+    UPDATE: 'SETTING_LEVEL.UPDATE',
+  },
+  SETTING_LOCATION: {
+    CREATE: 'SETTING_LOCATION.CREATE',
+    UPDATE: 'SETTING_LOCATION.UPDATE',
+  },
   SETTING_UOM: {
-    VIEW: 'SETTING_UOM.VIEW',
     CREATE: 'SETTING_UOM.CREATE',
     UPDATE: 'SETTING_UOM.UPDATE',
   },
   SETTING_CATEGORY: {
-    VIEW: 'SETTING_CATEGORY.VIEW',
     CREATE: 'SETTING_CATEGORY.CREATE',
     UPDATE: 'SETTING_CATEGORY.UPDATE',
   },
   SETTING_PRODUCT: {
-    VIEW: 'SETTING_PRODUCT.VIEW',
     CREATE: 'SETTING_PRODUCT.CREATE',
     UPDATE: 'SETTING_PRODUCT.UPDATE',
   },
-  SETTING_PRODUCT_PACKAGING: {
-    VIEW: 'SETTING_PRODUCT_PACKAGING.VIEW',
-    CREATE: 'SETTING_PRODUCT_PACKAGING.CREATE',
-    UPDATE: 'SETTING_PRODUCT_PACKAGING.UPDATE',
-  },
   SETTING_SUPPLIER: {
-    VIEW: 'SETTING_SUPPLIER.VIEW',
     CREATE: 'SETTING_SUPPLIER.CREATE',
     UPDATE: 'SETTING_SUPPLIER.UPDATE',
   },
   SETTING_CUSTOMER: {
-    VIEW: 'SETTING_CUSTOMER.VIEW',
     CREATE: 'SETTING_CUSTOMER.CREATE',
     UPDATE: 'SETTING_CUSTOMER.UPDATE',
   },
   SETTING_CARRIER: {
-    VIEW: 'SETTING_CARRIER.VIEW',
     CREATE: 'SETTING_CARRIER.CREATE',
     UPDATE: 'SETTING_CARRIER.UPDATE',
+  },
+  INVENTORY: {
+    VIEW: 'INVENTORY.VIEW',
+    ADJUST: 'INVENTORY.ADJUST',
+    MOVE: 'INVENTORY.MOVE',
+    HOLD: 'INVENTORY.HOLD',
   },
   INBOUND: {
     VIEW: 'INBOUND.VIEW',
@@ -52,7 +63,10 @@ export const PERMISSION_CODES = {
   },
 } as const;
 
-export function checkPermission(code: string): boolean {
-  const codes = useAccountStore.getState().permissionCodes ?? [];
-  return codes.includes(code);
-}
+export const hasPermission = (userPermissions: string[], required: string): boolean => {
+  return userPermissions.includes(required);
+};
+
+export const hasAnyPermission = (userPermissions: string[], required: string[]): boolean => {
+  return required.some(p => userPermissions.includes(p));
+};
