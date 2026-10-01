@@ -5,6 +5,8 @@ import { rootRoute, router } from '~/router';
 import { ROOT_ROUTE_ID } from '~/router/config/constants';
 import { baseRoutes } from '~/router/app.routes';
 import { ascending, flattenRoutes, generateMenuItemsFromRoutes } from '~/router/utils';
+import { NSPermissionConfig } from '~/common/enums';
+import { useAccountStore } from '~/store/account.store';
 
 import { create } from 'zustand';
 
@@ -35,11 +37,30 @@ export const useAccessStore = create<AccessState & AccessAction>(set => ({
   ...initialState,
 
   setAccessStore: routes => {
+    const { type, roles, permissionCodes } = useAccountStore.getState();
+
+    // Build base-permission set (e.g. "INBOUND", "SETTING_WAREHOUSE") for the current user
+    const rawPermissions =
+      type === 'TENANT_MASTER'
+        ? Array.from(new Set(permissionCodes || []))
+        : Array.from(new Set((roles || []).flatMap((item: any) => item.permissionCodes || [])));
+    const basePermissions = new Set(rawPermissions.map(p => p.split('.')[0]));
+
+    // TENANT_MASTER sees every menu; others see only permitted routes
+    const canAccess =
+      type === 'TENANT_MASTER'
+        ? undefined
+        : (path: string) => {
+            const routeCode = NSPermissionConfig.ROUTE_PERMISSION_MAP[path];
+            if (!routeCode) return true; // no restriction on this path (group/core routes)
+            return basePermissions.has(routeCode as string);
+          };
+
     const newRoutes = ascending([...baseRoutes, ...routes]);
     /* Add new routes to the root route */
     router.patchRoutes(ROOT_ROUTE_ID, routes);
     const flatRouteList = flattenRoutes(newRoutes);
-    const wholeMenus = generateMenuItemsFromRoutes(newRoutes);
+    const wholeMenus = generateMenuItemsFromRoutes(newRoutes, canAccess);
     const newState = {
       wholeMenus,
       routeList: newRoutes,

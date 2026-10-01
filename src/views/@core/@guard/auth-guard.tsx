@@ -4,6 +4,8 @@ import { EXCEPTION_403_PATH, EXCEPTION_404_PATH, LOGIN_PATH } from '~/views/@cor
 import { accessRoutes, whiteRouteNames } from '~/router/app.routes';
 import { generateRoutesByFrontend } from '~/router/utils';
 import { useAccessStore, useAuthStore, useAccountStore } from '~/store';
+import { NSPermissionConfig } from '~/common/enums';
+import { message } from 'antd';
 
 import { useEffect } from 'react';
 import { matchRoutes, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router';
@@ -25,7 +27,15 @@ export function AuthGuard({ children }: AuthGuardProps) {
   const logout = useAuthStore(state => state.logout);
   const isAuthorized = useAccountStore(state => Boolean(state.id));
   const getUserInfo = useAccountStore(state => state.getUserInfo);
-  const userRoles = useAccountStore(state => state.roles);
+
+  const { roles, type, permissionCodes } = useAccountStore.getState();
+  const uniquePermissions =
+    type === 'TENANT_MASTER'
+      ? Array.from(new Set(permissionCodes || []))
+      : Array.from(new Set((roles || []).flatMap((item: any) => item.permissionCodes || [])));
+
+  const basePermissions = Array.from(new Set(uniquePermissions.map(p => p.split('.')[0])));
+
   const { setAccessStore, isAccessChecked, routeList } = useAccessStore();
 
   const isPathInNoLoginWhiteList = noLoginWhiteList.includes(pathname);
@@ -112,9 +122,22 @@ export function AuthGuard({ children }: AuthGuardProps) {
     return <Navigate to={EXCEPTION_404_PATH} replace />;
   }
 
-  const roleNames = (userRoles ?? []).map(role => (typeof role === 'string' ? role : role?.name ?? ''));
-  const hasRoutePermission = roleNames.some(role => routeRoles?.includes(role));
-  if (routeRoles && routeRoles.length && !hasRoutePermission) {
+  // Permission verification via ROUTE_PERMISSION_MAP
+  const routeCode = NSPermissionConfig.ROUTE_PERMISSION_MAP[pathname];
+  const routeName = routeCode ? NSPermissionConfig.PERMISSION_MODULE_LABELS[routeCode] : undefined;
+
+  if (routeCode && type !== 'TENANT_MASTER') {
+    const hasPermission = basePermissions.includes(routeCode);
+    if (!hasPermission) {
+      message.warning(`Bạn không có quyền truy cập vào trang (${routeName || pathname})`);
+      return <Navigate to={EXCEPTION_403_PATH} replace />;
+    }
+  }
+
+  // Fallback role permission verification
+  const roleNames = (roles ?? []).map((role: any) => (typeof role === 'string' ? role : role?.name ?? ''));
+  const hasRoutePermission = roleNames.some((role: any) => routeRoles?.includes(role));
+  if (routeRoles && routeRoles.length && !hasRoutePermission && type !== 'TENANT_MASTER') {
     return <Navigate to={EXCEPTION_403_PATH} replace />;
   }
 
