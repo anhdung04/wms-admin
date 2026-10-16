@@ -1,31 +1,33 @@
 import { useSocket } from './use-socket';
-
-/**
- * Hook dùng chung cho việc kết nối WebSocket (Socket.IO).
- * Hỗ trợ dynamic import socket.io-client để tránh lỗi build khi chưa cài thư viện.
- *
- * @param options Cấu hình socket bao gồm namespace, query, events.
- */
+import { useAuthStore } from '~/store';
 
 type Handler = (payload: any) => void;
 
+interface UseNotificationSocketOptions {
+  enabled?: boolean;
+  token?: string;
+  userName?: string;
+  onMessage: Handler;
+}
+
 /**
- * Hook chuyên biệt cho Notification (Dùng chung cho mọi project)
- * Giữ nguyên input signature cũ để không leak lỗi logic ở các component đang dùng.
+ * Hook chuyên biệt cho Notification Realtime (WebSocket Socket.IO)
+ * Kết nối tới namespace `/notifications` trên wms_api kèm JWT auth token.
  */
 export function useNotificationSocket({
   enabled = true,
+  token,
   userName,
   onMessage,
-}: {
-  enabled?: boolean;
-  userName?: string;
-  onMessage: Handler;
-}) {
+}: UseNotificationSocketOptions) {
+  const storeToken = useAuthStore(state => state.accessToken) || undefined;
+  const authToken = token || storeToken;
+
   return useSocket({
-    enabled: enabled && !!userName,
-    namespace: 'notification',
-    query: { userName },
+    enabled: enabled && Boolean(authToken || userName),
+    namespace: 'notifications',
+    auth: authToken ? { token: authToken } : undefined,
+    query: userName ? { userName } : undefined,
     events: {
       'notification:new': onMessage,
     },

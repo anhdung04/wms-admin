@@ -27,6 +27,7 @@ export interface InboundItemType extends IPrimaryBaseEntity {
   receivedQuantity: number;
   batchNumber?: string | null;
   expiryDate?: string | null;
+  discrepancyNote?: string | null;
   product?: {
     id: string;
     sku: string;
@@ -162,6 +163,7 @@ export interface ReceiveInboundLineReq {
   stagingLocationId?: string;
   batchNumber?: string;
   expiryDate?: string;
+  discrepancyNote?: string;
 }
 
 export interface QcInboundReq {

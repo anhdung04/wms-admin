@@ -49,7 +49,10 @@
     "quantity": "Quantity",
     "location": "Location",
     "reason": "Reason",
-    "targetLocation": "Target location"
+    "targetLocation": "Target location",
+    "discrepancyNote": "Discrepancy note / Reason",
+    "maxReceivable": "Max receivable",
+    "overReceive": "Over-receive"
   },
   "placeholders": {
     "referenceNumber": "Optional reference number",
@@ -60,11 +63,15 @@
     "quantity": "Enter quantity",
     "batchNumber": "Enter batch number",
     "expiryDate": "Select expiry date",
-    "selectLpn": "Select LPN"
+    "selectLpn": "Select LPN",
+    "discrepancyNote": "Enter discrepancy explanation (required when over-receiving)"
   },
   "hints": {
     "lpnId": "Enter the LPN UUID from receiving or warehouse operations",
-    "lpnSelect": "Pick an LPN from the task list below or enter UUID manually"
+    "lpnSelect": "Pick an LPN from the task list below or enter UUID manually",
+    "discrepancyNoteRequiredHint": "Required because received quantity exceeds planned quantity (up to +10% tolerance allowed)",
+    "discrepancyNoteOptionalHint": "Optional discrepancy note or details",
+    "overReceiveAlert": "Total received quantity after this step ({{total}}) exceeds planned ({{planned}}). Discrepancy note is required."
   },
   "putawayTasks": {
     "title": "LPN / Putaway tasks"
@@ -82,7 +89,8 @@
   },
   "labels": {
     "qcStatus": "LPN QC status: {{status}}",
-    "baseUom": "Base UOM"
+    "baseUom": "Base UOM",
+    "overReceive": "Over-received (+{{count}})"
   },
   "actions": {
     "create": "Create inbound",
@@ -127,8 +135,11 @@
     "productRequired": "Product is required",
     "uomRequired": "UOM is required",
     "quantityRequired": "Quantity is required",
+    "quantityPositive": "Quantity must be greater than 0",
     "lineRequired": "Select a line item",
     "quantityExceedsRemaining": "Quantity cannot exceed remaining {{max}}",
+    "quantityExceedsTolerance": "Quantity exceeds {{tolerance}}% over-receive tolerance (Max receivable: {{max}})",
+    "discrepancyNoteRequired": "Discrepancy note is required when receiving over planned quantity",
     "lpnIdRequired": "LPN ID is required",
     "qcResultRequired": "QC result is required",
     "locationRequired": "Target location is required"

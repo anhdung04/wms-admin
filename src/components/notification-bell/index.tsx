@@ -11,8 +11,7 @@ const NOTIFICATION_LIST_PATH = '/notifications';
 
 /**
  * Notification bell hiển thị trong header.
- * Poll unread-count mỗi 30s. Khi có WebSocket gateway hoàn thiện ở BE,
- * chuyển sang subscribe realtime để bỏ polling.
+ * Lắng nghe realtime từ WebSocket /notifications; fallback polling unread-count mỗi 30s.
  */
 export function NotificationBell() {
   const { t } = useTranslation();
@@ -32,7 +31,8 @@ export function NotificationBell() {
   const loadPreview = async () => {
     try {
       const res = await notificationApi.list({ pageIndex: 1, pageSize: 5, unreadOnly: true });
-      setItems((res as any) ?? []);
+      const list = Array.isArray(res) ? res : res?.data ?? [];
+      setItems(list);
     } catch {
       // silent
     }
@@ -40,18 +40,24 @@ export function NotificationBell() {
 
   useEffect(() => {
     loadCount();
-    // Polling fallback — khi WebSocket không connect được vẫn đảm bảo eventual consistency.
+    // Polling fallback — khi WebSocket ngắt kết nối vẫn đảm bảo cập nhật
     const t = setInterval(loadCount, 30_000);
     return () => clearInterval(t);
   }, []);
 
-  // Realtime subscription (ưu tiên hơn polling).
-  const userName = localStorage.getItem('userName') || undefined;
+  // Realtime WebSocket subscription
   useNotificationSocket({
-    enabled: !!userName,
-    userName,
-    onMessage: () => {
+    onMessage: (payload: any) => {
       setCount(c => c + 1);
+      const newItem: NotificationItem = {
+        id: payload.id,
+        title: payload.title,
+        message: payload.body,
+        body: payload.body,
+        date: new Date().toLocaleTimeString(),
+        isRead: false,
+      };
+      setItems(prev => [newItem, ...prev]);
     },
   });
 
@@ -62,7 +68,7 @@ export function NotificationBell() {
         locale={{ emptyText: t('alert.empty') }}
         renderItem={it => (
           <List.Item style={{ padding: 12, cursor: 'pointer' }} onClick={() => navigate(NOTIFICATION_LIST_PATH)}>
-            <List.Item.Meta title={it.title} description={it.message} />
+            <List.Item.Meta title={it.title} description={it.message || it.body} />
           </List.Item>
         )}
       />

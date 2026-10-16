@@ -154,6 +154,33 @@ export const InboundDetailDrawer = ({
       title: t('inbound.fields.receivedQuantity'),
       dataIndex: 'receivedQuantity',
       key: 'receivedQuantity',
+      render: (value: number, row) => {
+        if (value > row.plannedQuantity) {
+          return (
+            <Space size={4}>
+              <span style={{ color: '#fa8c16', fontWeight: 600 }}>{value}</span>
+              <Tag color="warning">
++
+{value - row.plannedQuantity}
+              </Tag>
+            </Space>
+          );
+        }
+        return value;
+      },
+    },
+    {
+      title: t('inbound.fields.discrepancyNote'),
+      dataIndex: 'discrepancyNote',
+      key: 'discrepancyNote',
+      render: (value: string | null | undefined) =>
+        value ? (
+          <span style={{ whiteSpace: 'pre-line' }} className="text-xs text-amber-700">
+            {value}
+          </span>
+        ) : (
+          '-'
+        ),
     },
     {
       title: t('inbound.fields.batchNumber'),

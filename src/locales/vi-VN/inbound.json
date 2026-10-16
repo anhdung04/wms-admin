@@ -49,7 +49,10 @@
     "quantity": "Số lượng",
     "location": "Vị trí",
     "reason": "Lý do",
-    "targetLocation": "Vị trí đích"
+    "targetLocation": "Vị trí đích",
+    "discrepancyNote": "Lý do / Giải trình sai lệch",
+    "maxReceivable": "Tối đa có thể nhận",
+    "overReceive": "Nhận vượt kế hoạch"
   },
   "placeholders": {
     "referenceNumber": "Số tham chiếu (tuỳ chọn)",
@@ -60,11 +63,15 @@
     "quantity": "Nhập số lượng",
     "batchNumber": "Nhập số lô",
     "expiryDate": "Chọn hạn dùng",
-    "selectLpn": "Chọn LPN"
+    "selectLpn": "Chọn LPN",
+    "discrepancyNote": "Nhập lý do nhận vượt kế hoạch (bắt buộc khi nhận vượt)"
   },
   "hints": {
     "lpnId": "Nhập UUID LPN sau khi nhận hàng hoặc từ thao tác kho",
-    "lpnSelect": "Chọn LPN từ danh sách task bên dưới hoặc nhập UUID thủ công"
+    "lpnSelect": "Chọn LPN từ danh sách task bên dưới hoặc nhập UUID thủ công",
+    "discrepancyNoteRequiredHint": "Bắt buộc giải trình vì số lượng nhận vượt kế hoạch (cho phép dung sai tối đa +10%)",
+    "discrepancyNoteOptionalHint": "Ghi chú giải trình hoặc thông tin sai lệch (nếu có)",
+    "overReceiveAlert": "Tổng số lượng sau nhận ({{total}}) vượt kế hoạch ({{planned}}). Hệ thống yêu cầu bắt buộc nhập giải trình sai lệch."
   },
   "putawayTasks": {
     "title": "LPN / Task cất hàng"
@@ -82,7 +89,8 @@
   },
   "labels": {
     "qcStatus": "Trạng thái QC LPN: {{status}}",
-    "baseUom": "ĐVT cơ bản"
+    "baseUom": "ĐVT cơ bản",
+    "overReceive": "Nhận vượt (+{{count}})"
   },
   "actions": {
     "create": "Tạo phiếu nhập",
@@ -127,8 +135,11 @@
     "productRequired": "Vui lòng chọn sản phẩm",
     "uomRequired": "Vui lòng chọn đơn vị tính",
     "quantityRequired": "Vui lòng nhập số lượng",
+    "quantityPositive": "Số lượng nhận phải lớn hơn 0",
     "lineRequired": "Vui lòng chọn dòng hàng",
     "quantityExceedsRemaining": "Số lượng không được vượt quá {{max}} còn lại",
+    "quantityExceedsTolerance": "Số lượng nhận vượt quá dung sai {{tolerance}}% cho phép (Tối đa nhận thêm: {{max}})",
+    "discrepancyNoteRequired": "Vui lòng nhập giải trình sai lệch khi nhận vượt kế hoạch",
     "lpnIdRequired": "Vui lòng nhập mã LPN",
     "qcResultRequired": "Vui lòng chọn kết quả QC",
     "locationRequired": "Vui lòng chọn vị trí đích"

@@ -12,8 +12,10 @@ type Handler = (payload: any) => void;
 export interface UseSocketOptions {
   /** Cho phép/Tắt kết nối */
   enabled?: boolean;
-  /** Namespace (Path) của websocket backend. Ví dụ: 'notification', 'chat'. */
+  /** Namespace (Path) của websocket backend. Ví dụ: 'notifications', 'chat'. */
   namespace?: string;
+  /** Các tham số truyền vào qua handshake auth (token, v.v.) */
+  auth?: Record<string, any>;
   /** Các tham số truyền vào qua query string (auth, v.v.) */
   query?: Record<string, any>;
   /** Danh sách các event cần lắng nghe: { [eventName]: handler } */
@@ -30,6 +32,7 @@ export interface UseSocketOptions {
 export function useSocket({
   enabled = true,
   namespace = '',
+  auth,
   query = {},
   events = {},
   onConnect,
@@ -57,6 +60,7 @@ export function useSocket({
         const url = `${base}${ns}`;
 
         const socket = io(url, {
+          auth,
           query,
           transports: ['websocket'],
           autoConnect: true,

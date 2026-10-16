@@ -1,18 +1,40 @@
-import type { NotificationItem } from '~/api/notifications/types';
-import { fakeApiConnector } from '~/connectors';
+import type {
+  ListNotificationParams,
+  NotificationListResponse,
+} from './types';
+import { rootApiConnector } from '~/connectors';
+
+const BASE = 'api/client/notifications';
 
 const ENDPOINT = {
-  LIST: 'api/notifications',
-  UNREAD_COUNT: 'api/notifications/unread-count',
+  LIST: BASE,
+  UNREAD_COUNT: `${BASE}/unread-count`,
+  READ: `${BASE}/read`,
+  READ_ALL: `${BASE}/read-all`,
+  TEST_EMIT: `${BASE}/test-emit`,
 };
 
 class NotificationApi {
-  list(params?: any) {
-    return fakeApiConnector.get<NotificationItem[]>(ENDPOINT.LIST);
+  list(params?: ListNotificationParams) {
+    return rootApiConnector.get<NotificationListResponse>(ENDPOINT.LIST, {
+      params,
+    });
   }
 
   unreadCount() {
-    return fakeApiConnector.get<{ count: number }>(ENDPOINT.UNREAD_COUNT);
+    return rootApiConnector.post<{ count: number }>(ENDPOINT.UNREAD_COUNT);
+  }
+
+  markRead(ids: string[]) {
+    return rootApiConnector.post<{ success: boolean }>(ENDPOINT.READ, { ids });
+  }
+
+  markAllRead() {
+    return rootApiConnector.post<{ success: boolean }>(ENDPOINT.READ_ALL);
+  }
+
+  testEmit(data: { title: string; body: string; recipientUserId?: string }) {
+    return rootApiConnector.post(ENDPOINT.TEST_EMIT, data);
   }
 }
 
