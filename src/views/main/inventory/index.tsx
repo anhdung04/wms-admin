@@ -1,14 +1,16 @@
 import {
+  DownloadOutlined,
+  EditOutlined,
   LockOutlined,
   PlusOutlined,
   SwapOutlined,
   UnlockOutlined,
-  EditOutlined,
 } from '@ant-design/icons';
-import { Button, Space, Tag, Tooltip } from 'antd';
+import { Button, message, Space, Tag, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { inventoryApi } from '~/api/inventory';
 import { InventoryStatus } from '~/api/inventory/types';
 import type { InventoryType } from '~/api/inventory/types';
 import { locationApi } from '~/api/location';
@@ -44,6 +46,7 @@ const InventoryView = () => {
 
   const { data, isLoading, total, page, setPage, loadData } = useInventory();
   const modalsRef = useRef<InventoryModalsRef>(null);
+  const [isExporting, setIsExporting] = useState(false);
 
   const [products, setProducts] = useState<ProductType[]>([]);
   const [warehouses, setWarehouses] = useState<WarehouseType[]>([]);
@@ -143,6 +146,27 @@ const InventoryView = () => {
     setFilterWarehouseId(undefined);
     setPage(prev => ({ pageIndex: PAGE_INDEX, pageSize: prev.pageSize }));
   }, [setPage]);
+
+  const handleExportExcel = useCallback(async () => {
+    try {
+      setIsExporting(true);
+      const res = await inventoryApi.exportExcel({
+        warehouseId: page.warehouseId,
+        productId: page.productId,
+        locationId: page.locationId,
+        inventoryStatus: page.inventoryStatus,
+      });
+      if (res.fileUrl) {
+        message.success(t('inventory.messages.exportSuccess', { defaultValue: 'Xuất file Excel thành công' }));
+        window.open(res.fileUrl, '_blank');
+      }
+    } catch (error) {
+      console.error(error);
+      message.error(t('inventory.messages.exportFailed', { defaultValue: 'Xuất file Excel thất bại' }));
+    } finally {
+      setIsExporting(false);
+    }
+  }, [page.warehouseId, page.productId, page.locationId, page.inventoryStatus, t]);
 
   const resolveProductLabel = (record: InventoryType) => {
     if (record.product) return `${record.product.sku} - ${record.product.name}`;
@@ -281,6 +305,13 @@ const InventoryView = () => {
       <BaseCard
         title={t('common.menu.inventory')}
         buttons={[
+          {
+            text: t('common.exportExcel', { defaultValue: 'Xuất Excel' }),
+            icon: <DownloadOutlined />,
+            type: 'default',
+            loading: isExporting,
+            onClick: handleExportExcel,
+          },
           {
             text: t('inventory.actions.addStock'),
             icon: <PlusOutlined />,

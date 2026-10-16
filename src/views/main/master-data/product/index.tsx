@@ -1,10 +1,17 @@
-import { EditOutlined, PlayCircleOutlined, PlusOutlined, StopOutlined } from '@ant-design/icons';
-import { Button, Space, Tag, Tooltip } from 'antd';
+import {
+  DownloadOutlined,
+  EditOutlined,
+  PlayCircleOutlined,
+  PlusOutlined,
+  StopOutlined,
+} from '@ant-design/icons';
+import { Button, message, Space, Tag, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CategoryType } from '~/api/category/types';
 import { categoryApi } from '~/api/category';
+import { productApi } from '~/api/product';
 import type { ProductType } from '~/api/product/types';
 import type { UomType } from '~/api/uom/types';
 import { CatalogStatus } from '~/api/uom/types';
@@ -32,6 +39,7 @@ const ProductView = () => {
   const modalsRef = useRef<ProductModalsRef>(null);
   const [uoms, setUoms] = useState<UomType[]>([]);
   const [categories, setCategories] = useState<CategoryType[]>([]);
+  const [isExporting, setIsExporting] = useState(false);
 
   useEffect(() => {
     uomApi.getOptions().then(setUoms).catch(() => setUoms([]));
@@ -95,6 +103,26 @@ const ProductView = () => {
   const handleFilterReset = useCallback(() => {
     setPage(prev => ({ pageIndex: PAGE_INDEX, pageSize: prev.pageSize }));
   }, [setPage]);
+
+  const handleExportExcel = useCallback(async () => {
+    try {
+      setIsExporting(true);
+      const res = await productApi.exportExcel({
+        search: page.search,
+        categoryId: page.categoryId,
+        status: page.status,
+      });
+      if (res.fileUrl) {
+        message.success(t('masterData.product.messages.exportSuccess', { defaultValue: 'Xuất file Excel thành công' }));
+        window.open(res.fileUrl, '_blank');
+      }
+    } catch (error) {
+      console.error(error);
+      message.error(t('masterData.product.messages.exportFailed', { defaultValue: 'Xuất file Excel thất bại' }));
+    } finally {
+      setIsExporting(false);
+    }
+  }, [page.search, page.categoryId, page.status, t]);
 
   const columns: ColumnsType<ProductType> = [
     {
@@ -189,6 +217,13 @@ const ProductView = () => {
       <BaseCard
         title={t('common.menu.product')}
         buttons={[
+          {
+            text: t('common.exportExcel', { defaultValue: 'Xuất Excel' }),
+            icon: <DownloadOutlined />,
+            type: 'default',
+            loading: isExporting,
+            onClick: handleExportExcel,
+          },
           {
             text: t('common.add'),
             icon: <PlusOutlined />,

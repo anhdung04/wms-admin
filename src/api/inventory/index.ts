@@ -53,6 +53,11 @@ class InventoryApi {
     rootApiConnector
       .post<InventoryType>(ENDPOINT.RELEASE, body)
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<InventoryType>;
+
+  exportExcel = (params?: Partial<ListInventoryReq>) =>
+    rootApiConnector
+      .post<{ fileUrl: string }>(`${BASE}/export-excel`, params ?? {})
+      .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<{ fileUrl: string }>;
 }
 
 export const inventoryApi = new InventoryApi();

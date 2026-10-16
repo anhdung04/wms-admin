@@ -10,6 +10,7 @@ interface ButtonConfig {
   danger?: boolean;
   hidden?: boolean;
   disabled?: boolean;
+  loading?: boolean;
   title?: string;
 }
 
@@ -67,6 +68,7 @@ const BaseCard: React.FC<BaseCardProps> = ({
                   onClick={btn.onClick}
                   danger={btn.danger}
                   disabled={btn.disabled}
+                  loading={btn.loading}
                   title={btn.title}
                 >
                   {btn.text}

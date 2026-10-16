@@ -56,6 +56,11 @@ class ProductApi {
     });
     return res.data ?? [];
   };
+
+  exportExcel = (params?: Partial<ListProductReq>) =>
+    rootApiConnector
+      .post<{ fileUrl: string }>(`${BASE}/export-excel`, params ?? {})
+      .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<{ fileUrl: string }>;
 }
 
 export const productApi = new ProductApi();
