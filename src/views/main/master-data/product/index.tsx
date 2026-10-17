@@ -4,6 +4,7 @@ import {
   PlayCircleOutlined,
   PlusOutlined,
   StopOutlined,
+  UploadOutlined,
 } from '@ant-design/icons';
 import { Button, message, Space, Tag, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
@@ -217,6 +218,13 @@ const ProductView = () => {
       <BaseCard
         title={t('common.menu.product')}
         buttons={[
+          {
+            text: t('common.importExcel', { defaultValue: 'Nhập Excel' }),
+            icon: <UploadOutlined />,
+            type: 'default',
+            hidden: !canCreate,
+            onClick: () => modalsRef.current?.openImportModal(),
+          },
           {
             text: t('common.exportExcel', { defaultValue: 'Xuất Excel' }),
             icon: <DownloadOutlined />,

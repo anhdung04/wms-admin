@@ -2,6 +2,7 @@ import { forwardRef, useImperativeHandle, useState } from 'react';
 import type { ProductType } from '~/api/product/types';
 import { CreateProductModal } from './create-product-modal';
 import { UpdateProductModal } from './update-product-modal';
+import { ProductImportModal } from '../import/ProductImportModal';
 
 interface ProductModalsProps {
   onSuccess: () => void;
@@ -10,11 +11,13 @@ interface ProductModalsProps {
 export interface ProductModalsRef {
   openCreateModal: () => void;
   openUpdateModal: (item: ProductType) => void;
+  openImportModal: () => void;
 }
 
 export const ProductModals = forwardRef<ProductModalsRef, ProductModalsProps>(({ onSuccess }, ref) => {
   const [createOpen, setCreateOpen] = useState(false);
   const [updateOpen, setUpdateOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
   const [selected, setSelected] = useState<ProductType | null>(null);
 
   useImperativeHandle(ref, () => ({
@@ -23,6 +26,7 @@ export const ProductModals = forwardRef<ProductModalsRef, ProductModalsProps>(({
       setSelected(item);
       setUpdateOpen(true);
     },
+    openImportModal: () => setImportOpen(true),
   }));
 
   return (
@@ -52,8 +56,20 @@ export const ProductModals = forwardRef<ProductModalsRef, ProductModalsProps>(({
           }}
         />
       )}
+      {importOpen && (
+        <ProductImportModal
+          open={importOpen}
+          onClose={() => setImportOpen(false)}
+          onSuccess={() => {
+            setImportOpen(false);
+            onSuccess();
+          }}
+        />
+      )}
     </>
   );
 });
 
 ProductModals.displayName = 'ProductModals';
+
+export { ProductImportModal } from '../import/ProductImportModal';

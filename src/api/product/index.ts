@@ -2,7 +2,15 @@ import { rootApiConnector } from '~/connectors';
 import { apiHelper } from '../@common/api.helper';
 import type { IPageResponse } from '../@common';
 import { CatalogStatus } from '../uom/types';
-import type { CreateProductReq, ListProductReq, ProductType, UpdateProductReq } from './types';
+import type {
+  ConfirmImportPayload,
+  CreateProductReq,
+  ImportPreviewResult,
+  ImportSummaryResult,
+  ListProductReq,
+  ProductType,
+  UpdateProductReq,
+} from './types';
 
 export * from './types';
 
@@ -61,6 +69,25 @@ class ProductApi {
     rootApiConnector
       .post<{ fileUrl: string }>(`${BASE}/export-excel`, params ?? {})
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<{ fileUrl: string }>;
+
+  downloadImportTemplate = () =>
+    rootApiConnector.get<Blob>(`${BASE}/import/template`, undefined, {
+      responseType: 'blob',
+    } as any);
+
+  previewImport = (file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return rootApiConnector.post<ImportPreviewResult>(`${BASE}/import/preview`, formData);
+  };
+
+  confirmImport = (payload: ConfirmImportPayload) => {
+    const formData = new FormData();
+    formData.append('file', payload.file);
+    formData.append('conflictStrategy', payload.conflictStrategy);
+    formData.append('importValidOnly', String(payload.importValidOnly));
+    return rootApiConnector.post<ImportSummaryResult>(`${BASE}/import/confirm`, formData);
+  };
 }
 
 export const productApi = new ProductApi();

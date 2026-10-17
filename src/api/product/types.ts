@@ -40,3 +40,55 @@ export interface ProductType extends IPrimaryBaseEntity {
   categoryId?: string | null;
   version?: number;
 }
+
+export type ImportRowStatus = 'valid' | 'error';
+export type ImportRowAction = 'create' | 'update';
+
+export interface ImportRowError {
+  field: string;
+  value: unknown;
+  message: string;
+}
+
+export interface ImportProductRow {
+  sku: string;
+  name: string;
+  category_code?: string;
+  base_uom_abbreviation: string;
+  barcode?: string;
+  lot_management?: unknown;
+  expiry_management?: unknown;
+  serial_tracking?: unknown;
+  storage_condition?: string;
+  description?: string;
+}
+
+export interface ImportRowResult {
+  rowIndex: number;
+  status: ImportRowStatus;
+  action?: ImportRowAction;
+  data: Partial<ImportProductRow>;
+  errors: ImportRowError[];
+}
+
+export interface ImportPreviewResult {
+  summary: {
+    total: number;
+    willCreate: number;
+    willUpdate: number;
+    errors: number;
+  };
+  rows: ImportRowResult[];
+}
+
+export interface ConfirmImportPayload {
+  file: File;
+  conflictStrategy: 'SKIP' | 'OVERWRITE';
+  importValidOnly: boolean;
+}
+
+export interface ImportSummaryResult {
+  imported: number;
+  skipped: number;
+  errors: number;
+}
