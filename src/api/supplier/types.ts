@@ -6,6 +6,7 @@ export interface CreateSupplierReq {
   code: string;
   contactInfo?: string;
   status?: CatalogStatusType;
+  documents?: string[];
 }
 
 export interface UpdateSupplierReq extends Partial<CreateSupplierReq> {
@@ -23,5 +24,6 @@ export interface SupplierType extends IPrimaryBaseEntity {
   code: string;
   contactInfo?: string | null;
   status: CatalogStatusType;
+  documents?: string[];
   version?: number;
 }

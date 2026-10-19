@@ -6,6 +6,7 @@ export interface CreateCustomerReq {
   code: string;
   contactInfo?: string;
   status?: CatalogStatusType;
+  documents?: string[];
 }
 
 export interface UpdateCustomerReq extends Partial<CreateCustomerReq> {
@@ -23,5 +24,6 @@ export interface CustomerType extends IPrimaryBaseEntity {
   code: string;
   contactInfo?: string | null;
   status: CatalogStatusType;
+  documents?: string[];
   version?: number;
 }

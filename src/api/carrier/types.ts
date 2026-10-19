@@ -6,6 +6,7 @@ export interface CreateCarrierReq {
   code: string;
   contactInfo?: string;
   status?: CatalogStatusType;
+  documents?: string[];
 }
 
 export interface UpdateCarrierReq extends Partial<CreateCarrierReq> {
@@ -23,5 +24,6 @@ export interface CarrierType extends IPrimaryBaseEntity {
   code: string;
   contactInfo?: string | null;
   status: CatalogStatusType;
+  documents?: string[];
   version?: number;
 }

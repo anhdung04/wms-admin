@@ -4,6 +4,7 @@ import { useForm } from 'antd/es/form/Form';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { customerApi } from '~/api/customer';
+import { S3FileUpload } from '~/components/upload-file-s3';
 
 interface CreateCustomerModalProps {
   open: boolean;
@@ -20,13 +21,25 @@ export const CreateCustomerModal = ({ open, onClose, onSuccess }: CreateCustomer
     if (open) form.resetFields();
   }, [open, form]);
 
-  const handleCreate = async (values: { code: string; name: string; contactInfo?: string }) => {
+  const handleCreate = async (values: {
+    code: string;
+    name: string;
+    contactInfo?: string;
+    documents?: string | string[];
+  }) => {
     setIsSubmitting(true);
     try {
+      const docList = values.documents
+        ? Array.isArray(values.documents)
+          ? values.documents
+          : [values.documents]
+        : undefined;
+
       await customerApi.create({
         code: values.code.trim(),
         name: values.name.trim(),
         contactInfo: values.contactInfo?.trim() || undefined,
+        documents: docList,
       });
       message.success(t('masterData.customer.messages.createSuccess'));
       onClose();
@@ -83,8 +96,14 @@ export const CreateCustomerModal = ({ open, onClose, onSuccess }: CreateCustomer
               <Input.TextArea rows={3} placeholder={t('masterData.customer.placeholders.contactInfo')} />
             </Form.Item>
           </Col>
+          <Col span={24}>
+            <Form.Item name="documents" label="Tài liệu / Hợp đồng đính kèm">
+              <S3FileUpload maxCount={5} accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" buttonText="Tải tệp đính kèm" />
+            </Form.Item>
+          </Col>
         </Row>
       </Form>
+
     </Drawer>
   );
 };
