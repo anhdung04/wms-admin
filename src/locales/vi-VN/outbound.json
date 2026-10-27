@@ -1,0 +1,176 @@
+{
+  "title": "Xuất kho",
+  "createTitle": "Tạo phiếu xuất kho",
+  "detailTitle": "Chi tiết phiếu xuất kho",
+  "allocateTitle": "Phân bổ tồn kho",
+  "pickTitle": "Xác nhận lấy hàng (Pick)",
+  "packTitle": "Đóng gói hàng (Pack)",
+  "shipTitle": "Xuất hàng / Vận chuyển (Ship)",
+  "reverseShipTitle": "Thu hồi thùng hàng đã xuất",
+  "status": {
+    "PENDING": "Chờ phân bổ",
+    "ALLOCATED": "Đã phân bổ",
+    "PARTIALLY_ALLOCATED": "Phân bổ một phần",
+    "BACKORDER": "Nợ hàng (Backorder)",
+    "PICKED": "Đã lấy hàng",
+    "PACKED": "Đã đóng gói",
+    "SHIPPED": "Đã xuất hàng",
+    "COMPLETED": "Hoàn thành",
+    "CANCELLED": "Đã hủy"
+  },
+  "allocationLogic": {
+    "FIFO": "Nhập trước xuất trước (FIFO)",
+    "FEFO": "Hết hạn trước xuất trước (FEFO)"
+  },
+  "shortPickAction": {
+    "REALLOCATE": "Tìm và phân bổ lại vị trí khác",
+    "BACKORDER": "Ghi nhận thiếu vào đơn nợ (Backorder)"
+  },
+  "fields": {
+    "referenceNumber": "Số tham chiếu / Mã SO",
+    "warehouse": "Kho xuất",
+    "customer": "Khách hàng",
+    "carrier": "Đơn vị vận chuyển",
+    "trackingNumber": "Mã vận đơn",
+    "status": "Trạng thái",
+    "requestedShipDate": "Ngày hẹn giao",
+    "shippedDate": "Ngày xuất hàng",
+    "note": "Ghi chú",
+    "items": "Danh sách sản phẩm xuất",
+    "product": "Sản phẩm",
+    "uom": "Đơn vị tính",
+    "requestedQuantity": "SL yêu cầu",
+    "allocatedQuantity": "SL đã phân bổ",
+    "pickedQuantity": "SL đã nhặt",
+    "shippedQuantity": "SL đã xuất",
+    "backorderQuantity": "SL nợ (Backorder)",
+    "quantity": "Số lượng",
+    "strategy": "Chiến lược phân bổ",
+    "allowPartial": "Cho phép phân bổ một phần (nếu thiếu tồn)",
+    "stagingLocation": "Vị trí tập kết (Staging)",
+    "onShortAction": "Xử lý khi lấy thiếu (Short-pick)",
+    "packageCount": "Số kiện / thùng",
+    "batchNumber": "Số lô",
+    "expiryDate": "Hạn sử dụng",
+    "outboundInfo": "Thông tin phiếu xuất",
+    "progress": "Tiến độ xử lý",
+    "lineItem": "Dòng sản phẩm",
+    "remainingToPick": "SL còn phải lấy",
+    "reason": "Lý do hoàn trả",
+    "pickMode": "Chế độ lấy hàng",
+    "fullPick": "Nhặt toàn bộ đơn hàng (Full-Pick)",
+    "shortPick": "Nhặt theo dòng / Nhặt thiếu (Short-Pick)",
+    "selectAllocation": "Chọn vị trí / dòng phân bổ",
+    "allocatedQty": "SL đã phân bổ",
+    "actualPickQty": "SL thực lấy",
+    "shortfallNotice": "Lấy thiếu {{qty}} sản phẩm so với phân bổ"
+  },
+  "placeholders": {
+    "referenceNumber": "Số tham chiếu (bỏ trống để tự sinh)",
+    "warehouse": "Chọn kho xuất",
+    "customer": "Chọn khách hàng",
+    "carrier": "Chọn đơn vị vận chuyển",
+    "trackingNumber": "Nhập mã vận đơn (tracking number)",
+    "product": "Chọn sản phẩm",
+    "uom": "Chọn ĐVT",
+    "quantity": "Nhập số lượng",
+    "stagingLocation": "Chọn vị trí staging (hoặc để trống mặc định)",
+    "note": "Nhập ghi chú cho đơn xuất",
+    "batchNumber": "Nhập số lô (tuỳ chọn)",
+    "reason": "Nhập lý do hoàn trả thùng hàng"
+  },
+  "actions": {
+    "create": "Tạo phiếu xuất",
+    "allocate": "Phân bổ tồn kho",
+    "deallocate": "Hủy phân bổ",
+    "pick": "Lấy hàng (Pick)",
+    "pack": "Đóng gói (Pack)",
+    "ship": "Xuất kho (Ship)",
+    "cancel": "Hủy phiếu xuất",
+    "print": "In phiếu xuất",
+    "addLine": "Thêm dòng hàng",
+    "submit": "Xác nhận",
+    "close": "Đóng"
+  },
+  "summary": {
+    "total": "Tổng phiếu",
+    "pending": "Chờ phân bổ",
+    "allocated": "Đã phân bổ",
+    "picked": "Đã lấy hàng",
+    "packed": "Đã đóng gói",
+    "shipped": "Đã xuất hàng",
+    "cancelled": "Đã hủy"
+  },
+  "confirm": {
+    "cancel": "Bạn có chắc chắn muốn hủy phiếu xuất kho này? Tồn kho đã phân bổ sẽ được giải phóng.",
+    "deallocate": "Bạn có chắc chắn muốn hủy phân bổ tồn kho của phiếu này?"
+  },
+  "validation": {
+    "warehouseRequired": "Vui lòng chọn kho xuất",
+    "itemsRequired": "Vui lòng thêm ít nhất một dòng hàng",
+    "productRequired": "Vui lòng chọn sản phẩm",
+    "uomRequired": "Vui lòng chọn đơn vị tính",
+    "quantityRequired": "Vui lòng nhập số lượng",
+    "quantityPositive": "Số lượng phải lớn hơn 0"
+  },
+  "messages": {
+    "createSuccess": "Tạo phiếu xuất kho thành công",
+    "createError": "Tạo phiếu xuất kho thất bại",
+    "loadDetailError": "Không tải được thông tin chi tiết phiếu xuất",
+    "allocateSuccess": "Phân bổ tồn kho thành công",
+    "allocateError": "Phân bổ tồn kho thất bại",
+    "deallocateSuccess": "Đã hủy phân bổ tồn kho",
+    "deallocateError": "Hủy phân bổ tồn kho thất bại",
+    "pickSuccess": "Xác nhận lấy hàng thành công",
+    "pickError": "Lấy hàng thất bại",
+    "packSuccess": "Đóng gói thành công",
+    "packError": "Đóng gói thất bại",
+    "shipSuccess": "Xuất kho thành công",
+    "shipError": "Xuất kho thất bại",
+    "cancelSuccess": "Đã hủy phiếu xuất kho",
+    "cancelError": "Hủy phiếu xuất kho thất bại"
+  },
+  "wave": {
+    "title": "Đợt lấy hàng (Wave)",
+    "tabOutbound": "Phiếu xuất kho",
+    "tabWave": "Đợt lấy hàng (Wave Picking)",
+    "createTitle": "Gom đợt lấy hàng (Tạo Wave)",
+    "detailTitle": "Chi tiết đợt lấy hàng (Wave)",
+    "status": {
+      "CREATED": "Mới tạo",
+      "RELEASED": "Đang lấy hàng",
+      "COMPLETED": "Hoàn thành",
+      "CANCELLED": "Đã hủy"
+    },
+    "pickTaskStatus": {
+      "PENDING": "Chờ lấy hàng",
+      "COMPLETED": "Đã lấy hàng",
+      "SHORT_PICKED": "Lấy thiếu",
+      "CANCELLED": "Đã hủy"
+    },
+    "fields": {
+      "code": "Mã đợt (Wave Code)",
+      "outboundCount": "Số phiếu xuất",
+      "taskCount": "Số nhiệm vụ",
+      "releasedAt": "Ngày phát hành",
+      "completedAt": "Ngày hoàn thành",
+      "tasks": "Lộ trình lấy hàng (Pick Tasks)",
+      "fromLocation": "Kệ lấy hàng",
+      "toLocation": "Vị trí tập kết",
+      "assignee": "Nhân viên nhặt hàng",
+      "releaseNow": "Phát hành đợt ngay sau khi tạo (Release now)"
+    },
+    "actions": {
+      "createWave": "Gom đợt lấy hàng",
+      "release": "Phát hành (Release)",
+      "complete": "Hoàn tất đợt",
+      "cancel": "Hủy đợt"
+    },
+    "messages": {
+      "createSuccess": "Tạo đợt lấy hàng thành công",
+      "releaseSuccess": "Phát hành đợt lấy hàng thành công",
+      "completeSuccess": "Hoàn tất đợt lấy hàng thành công",
+      "cancelSuccess": "Đã hủy đợt lấy hàng"
+    }
+  }
+}

@@ -90,6 +90,11 @@ export interface PutawayTaskType extends IPrimaryBaseEntity {
       sku: string;
       name: string;
     };
+    uom?: {
+      id: string;
+      name: string;
+      abbreviation?: string;
+    };
   };
 }
 
@@ -166,9 +171,16 @@ export interface ReceiveInboundLineReq {
   discrepancyNote?: string;
 }
 
+export interface QcInboundLineReq {
+  result: QcResultType;
+  quantity: number;
+  note?: string;
+}
+
 export interface QcInboundReq {
   lpnId: string;
-  result: QcResultType;
+  result?: QcResultType;
+  lines?: QcInboundLineReq[];
   note?: string;
 }
 

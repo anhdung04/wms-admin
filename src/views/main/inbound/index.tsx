@@ -108,7 +108,7 @@ const InboundView = () => {
       render: (_: unknown, record) =>
         record.warehouse
           ? `${record.warehouse.code} - ${record.warehouse.name}`
-          : record.warehouseId,
+          : '—',
     },
     {
       title: t('inbound.fields.supplier'),

@@ -77,3 +77,55 @@ export interface InventoryType extends IPrimaryBaseEntity {
     lpnNumber: string;
   };
 }
+
+export interface ListInventoryTransactionReq extends IPageRequest {
+  warehouseId?: string;
+  productId?: string;
+  transactionType?: string;
+  referenceType?: string;
+}
+
+export interface InventoryTransactionType extends IPrimaryBaseEntity {
+  tenantId: string;
+  warehouseId: string;
+  productId: string;
+  inventoryId?: string | null;
+  lpnId?: string | null;
+  transactionType: string;
+  quantity: number;
+  fromLocationId?: string | null;
+  toLocationId?: string | null;
+  notes?: string | null;
+  beforeQty?: number | null;
+  afterQty?: number | null;
+  referenceType?: string | null;
+  referenceId?: string | null;
+  warehouse?: {
+    id: string;
+    code: string;
+    name: string;
+  };
+  product?: {
+    id: string;
+    sku: string;
+    name: string;
+    baseUom?: {
+      name: string;
+      abbreviation: string;
+    };
+  };
+  fromLocation?: {
+    id: string;
+    code: string;
+    name: string;
+  };
+  toLocation?: {
+    id: string;
+    code: string;
+    name: string;
+  };
+  lpn?: {
+    id: string;
+    lpnNumber: string;
+  };
+}

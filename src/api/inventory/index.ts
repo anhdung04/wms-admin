@@ -4,8 +4,10 @@ import type { IPageResponse } from '../@common';
 import type {
   AdjustInventoryReq,
   HoldInventoryReq,
+  InventoryTransactionType,
   InventoryType,
   ListInventoryReq,
+  ListInventoryTransactionReq,
   MoveInventoryReq,
   ReleaseInventoryReq,
 } from './types';
@@ -58,6 +60,11 @@ class InventoryApi {
     rootApiConnector
       .post<{ fileUrl: string }>(`${BASE}/export-excel`, params ?? {})
       .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<{ fileUrl: string }>;
+
+  listTransactions = (params: ListInventoryTransactionReq) =>
+    rootApiConnector
+      .get<IPageResponse<InventoryTransactionType>>(`${BASE}/transactions`, params)
+      .then(apiHelper.pipeSnakeCaseToCamelCase) as Promise<IPageResponse<InventoryTransactionType>>;
 }
 
 export const inventoryApi = new InventoryApi();

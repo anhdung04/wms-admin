@@ -92,12 +92,12 @@ const ProductPackagingView = () => {
 
   const resolveProductLabel = (record: ProductPackagingType) => {
     if (record.product) return `${record.product.sku} - ${record.product.name}`;
-    return productLabelById.get(record.productId) || record.productId;
+    return productLabelById.get(record.productId) || '—';
   };
 
   const resolveUomLabel = (record: ProductPackagingType) => {
     if (record.uom) return `${record.uom.abbreviation} - ${record.uom.name}`;
-    return uomLabelById.get(record.uomId) || record.uomId;
+    return uomLabelById.get(record.uomId) || '—';
   };
 
   const columns: ColumnsType<ProductPackagingType> = [

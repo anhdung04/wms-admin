@@ -146,14 +146,20 @@ const LocationView = () => {
       dataIndex: 'warehouseId',
       key: 'warehouseId',
       ellipsis: true,
-      render: (warehouseId: string) => warehouseNameById.get(warehouseId) || warehouseId,
+      render: (_value, record) =>
+        record.warehouse
+          ? `${record.warehouse.code} - ${record.warehouse.name}`
+          : warehouseNameById.get(record.warehouseId) || '—',
     },
     {
       title: t('masterData.location.fields.level'),
       dataIndex: 'levelId',
       key: 'levelId',
       ellipsis: true,
-      render: (levelId: string) => levelNameById.get(levelId) || levelId,
+      render: (_value, record) =>
+        record.level
+          ? `${record.level.code} - ${record.level.name}`
+          : (record.levelId ? levelNameById.get(record.levelId) || '—' : '—'),
     },
     {
       title: t('masterData.location.fields.code'),

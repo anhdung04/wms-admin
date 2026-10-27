@@ -1,5 +1,6 @@
 import type { IPageRequest, IPrimaryBaseEntity } from '../@common';
-import type { CatalogStatusType } from '../uom/types';
+import type { CategoryType } from '../category/types';
+import type { CatalogStatusType, UomType } from '../uom/types';
 
 export interface CreateProductReq {
   sku: string;
@@ -38,6 +39,8 @@ export interface ProductType extends IPrimaryBaseEntity {
   storageCondition?: string | null;
   baseUomId: string;
   categoryId?: string | null;
+  baseUom?: UomType;
+  category?: CategoryType;
   version?: number;
 }
 

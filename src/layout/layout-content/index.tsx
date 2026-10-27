@@ -78,9 +78,13 @@ export default function LayoutContent() {
     if (!tabbarEnable) {
       return Object.keys(flatRouteList);
     }
-    return Object.entries(flatRouteList).reduce<string[]>((acc, [key, value]) => {
-      if (value.handle.keepAlive === false) {
-        acc.push(key);
+    return Object.entries(flatRouteList).reduce<Array<string | RegExp>>((acc, [key, value]) => {
+      if (value.handle?.keepAlive === false) {
+        const cleanPath = key.replace(/\/+$/, '');
+        if (!acc.includes(cleanPath)) acc.push(cleanPath);
+        if (!acc.includes(`${cleanPath}/`)) acc.push(`${cleanPath}/`);
+        const escaped = cleanPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        acc.push(new RegExp(`^${escaped}([/\\?#]|$)`));
       }
       return acc;
     }, []);

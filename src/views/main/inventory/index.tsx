@@ -6,7 +6,7 @@ import {
   SwapOutlined,
   UnlockOutlined,
 } from '@ant-design/icons';
-import { Button, message, Space, Tag, Tooltip } from 'antd';
+import { Button, message, Space, Tabs, Tag, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -28,7 +28,8 @@ import type { IFilter } from '~/components/base-filter/BaseFilter';
 import BaseTable from '~/components/base-table';
 import { useAccountStore } from '~/store';
 import type { InventoryModalsRef } from './components';
-import { InventoryModals } from './components';
+import { CycleCountTab, InventoryModals } from './components';
+import { InventoryTransactionsTab } from './components/inventory-transactions-tab';
 import { useInventory } from './hooks/use-inventory';
 
 const statusColor: Record<string, string> = {
@@ -46,6 +47,7 @@ const InventoryView = () => {
 
   const { data, isLoading, total, page, setPage, loadData } = useInventory();
   const modalsRef = useRef<InventoryModalsRef>(null);
+  const [activeTab, setActiveTab] = useState<'balances' | 'transactions' | 'cycle-count'>('balances');
   const [isExporting, setIsExporting] = useState(false);
 
   const [products, setProducts] = useState<ProductType[]>([]);
@@ -59,11 +61,10 @@ const InventoryView = () => {
   }, []);
 
   useEffect(() => {
-    if (!filterWarehouseId) {
-      setLocations([]);
-      return;
-    }
-    locationApi.getOptions({ warehouseId: filterWarehouseId }).then(setLocations).catch(() => setLocations([]));
+    locationApi
+      .getOptions(filterWarehouseId ? { warehouseId: filterWarehouseId } : {})
+      .then(setLocations)
+      .catch(() => setLocations([]));
   }, [filterWarehouseId]);
 
   const productLabelById = useMemo(() => {
@@ -170,17 +171,25 @@ const InventoryView = () => {
 
   const resolveProductLabel = (record: InventoryType) => {
     if (record.product) return `${record.product.sku} - ${record.product.name}`;
-    return productLabelById.get(record.productId) || record.productId;
+    return productLabelById.get(record.productId) || '—';
   };
 
   const resolveWarehouseLabel = (record: InventoryType) => {
-    if (record.warehouse) return `${record.warehouse.code} - ${record.warehouse.name}`;
-    return warehouseLabelById.get(record.warehouseId) || record.warehouseId;
+    if (record.warehouse) {
+      return record.warehouse.name
+        ? `${record.warehouse.code} - ${record.warehouse.name}`
+        : record.warehouse.code;
+    }
+    return warehouseLabelById.get(record.warehouseId) || '—';
   };
 
   const resolveLocationLabel = (record: InventoryType) => {
-    if (record.location) return `${record.location.code} - ${record.location.name}`;
-    return locationLabelById.get(record.locationId) || record.locationId;
+    if (record.location) {
+      return record.location.name
+        ? `${record.location.code} - ${record.location.name}`
+        : record.location.code;
+    }
+    return locationLabelById.get(record.locationId) || '—';
   };
 
   const columns: ColumnsType<InventoryType> = [
@@ -218,9 +227,17 @@ const InventoryView = () => {
       title: t('inventory.fields.location'),
       dataIndex: 'locationId',
       key: 'locationId',
-      width: 160,
+      width: 180,
       ellipsis: true,
       render: (_value, record) => resolveLocationLabel(record),
+    },
+    {
+      title: t('inventory.fields.lpn', { defaultValue: 'Số LPN' }),
+      dataIndex: 'lpnId',
+      key: 'lpnId',
+      width: 180,
+      ellipsis: true,
+      render: (_value, record) => record.lpn?.lpnNumber || '—',
     },
     {
       title: t('inventory.fields.quantity'),
@@ -310,37 +327,81 @@ const InventoryView = () => {
             icon: <DownloadOutlined />,
             type: 'default',
             loading: isExporting,
+            hidden: activeTab !== 'balances',
             onClick: handleExportExcel,
           },
           {
             text: t('inventory.actions.addStock'),
             icon: <PlusOutlined />,
             type: 'primary',
-            hidden: !canAdjust,
+            hidden: !canAdjust || activeTab !== 'balances',
             onClick: () => modalsRef.current?.openAddStockModal(),
           },
         ]}
       >
-        <BaseFilter
-          filters={filters}
-          isLoading={isLoading}
-          onFilter={handleFilter}
-          onReset={handleFilterReset}
-          onFieldChange={(fieldName, value) => {
-            if (fieldName === 'warehouseId') {
-              setFilterWarehouseId(typeof value === 'string' ? value : undefined);
+        <Tabs
+          activeKey={activeTab}
+          onChange={key => {
+            const nextKey = key as 'balances' | 'transactions' | 'cycle-count';
+            setActiveTab(nextKey);
+            if (nextKey === 'balances') {
+              void loadData();
             }
           }}
-        />
-        <BaseTable
-          tableId="inventory-list"
-          data={data}
-          total={total}
-          isLoading={isLoading}
-          columns={columns}
-          rowKey="id"
-          pagination={{ current: page.pageIndex, pageSize: page.pageSize }}
-          onPageChange={(pageIndex, pageSize) => setPage(prev => ({ ...prev, pageIndex, pageSize }))}
+          items={[
+            {
+              key: 'balances',
+              label: 'Tồn kho hiện tại (Số dư)',
+              children: (
+                <div className="space-y-4">
+                  <BaseFilter
+                    filters={filters}
+                    isLoading={isLoading}
+                    onFilter={handleFilter}
+                    onReset={handleFilterReset}
+                    onFieldChange={(fieldName, value) => {
+                      if (fieldName === 'warehouseId') {
+                        setFilterWarehouseId(typeof value === 'string' ? value : undefined);
+                      }
+                    }}
+                  />
+                  <BaseTable
+                    tableId="inventory-list"
+                    data={data}
+                    total={total}
+                    isLoading={isLoading}
+                    columns={columns}
+                    rowKey="id"
+                    pagination={{ current: page.pageIndex, pageSize: page.pageSize }}
+                    onPageChange={(pageIndex, pageSize) =>
+                      setPage(prev => ({ ...prev, pageIndex, pageSize }))
+                    }
+                  />
+                </div>
+              ),
+            },
+            {
+              key: 'transactions',
+              label: 'Lịch sử giao dịch (Thẻ kho)',
+              children: (
+                <InventoryTransactionsTab
+                  active={activeTab === 'transactions'}
+                  warehouses={warehouses}
+                  products={products}
+                />
+              ),
+            },
+            {
+              key: 'cycle-count',
+              label: 'Đợt kiểm kê (Cycle Count)',
+              children: (
+                <CycleCountTab
+                  active={activeTab === 'cycle-count'}
+                  warehouses={warehouses}
+                />
+              ),
+            },
+          ]}
         />
       </BaseCard>
       <InventoryModals ref={modalsRef} onSuccess={() => void loadData()} />

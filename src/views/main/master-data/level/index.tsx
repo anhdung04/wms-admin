@@ -114,7 +114,10 @@ const LevelView = () => {
       dataIndex: 'rackId',
       key: 'rackId',
       ellipsis: true,
-      render: (rackId: string) => rackNameById.get(rackId) || rackId,
+      render: (_value, record) =>
+        record.rack
+          ? `${record.rack.code} - ${record.rack.name}`
+          : rackNameById.get(record.rackId) || '—',
     },
     {
       title: t('masterData.level.fields.code'),

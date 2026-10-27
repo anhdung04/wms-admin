@@ -11,6 +11,7 @@ export function flattenRoutes(routes: AppRouteRecordRaw[]) {
     items.forEach(item => {
       if (item.index && parent?.path) {
         result[`${parent.path}/`] = item;
+        result[parent.path] = item;
       }
       if (item.path) {
         result[item.path] = item;

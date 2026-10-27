@@ -17,6 +17,7 @@
         "customer": "Customer",
         "carrier": "Carrier",
         "inbound": "Inbound",
+        "outbound": "Outbound",
         "access": "Access Demo",
         "accessMode": "Access Mode",
         "pageControl": "Page Control",

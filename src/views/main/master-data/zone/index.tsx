@@ -114,7 +114,10 @@ const ZoneView = () => {
       dataIndex: 'warehouseId',
       key: 'warehouseId',
       ellipsis: true,
-      render: (warehouseId: string) => warehouseNameById.get(warehouseId) || warehouseId,
+      render: (_value, record) =>
+        record.warehouse
+          ? `${record.warehouse.code} - ${record.warehouse.name}`
+          : warehouseNameById.get(record.warehouseId) || '—',
     },
     {
       title: t('masterData.zone.fields.code'),

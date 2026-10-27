@@ -128,6 +128,7 @@ InventoryModals.displayName = 'InventoryModals';
 
 export { AddStockModal } from './add-stock-modal';
 export { AdjustInventoryModal } from './adjust-inventory-modal';
+export { CycleCountTab } from './cycle-count/cycle-count-tab';
 export { HoldInventoryModal } from './hold-inventory-modal';
 export { MoveInventoryModal } from './move-inventory-modal';
 export { ReleaseInventoryModal } from './release-inventory-modal';

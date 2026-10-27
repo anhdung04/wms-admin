@@ -24,5 +24,6 @@ export interface CategoryType extends IPrimaryBaseEntity {
   code: string;
   status: CatalogStatusType;
   parentId?: string | null;
+  parent?: CategoryType | null;
   version?: number;
 }

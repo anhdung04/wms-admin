@@ -17,6 +17,7 @@
         "customer": "Khách hàng",
         "carrier": "Đơn vị vận chuyển",
         "inbound": "Nhập kho",
+        "outbound": "Xuất kho",
         "access": "Demo Truy cập",
         "accessMode": "Chế độ Truy cập",
         "pageControl": "Kiểm soát Trang",

@@ -1,4 +1,6 @@
 import type { IPageRequest, IPrimaryBaseEntity } from '../@common';
+import type { LevelType } from '../level/types';
+import type { WarehouseType } from '../warehouse/types';
 
 export const LocationStatus = {
   ACTIVE: 'ACTIVE',
@@ -43,5 +45,7 @@ export interface LocationType extends IPrimaryBaseEntity {
   status: LocationStatusType;
   levelId: string;
   warehouseId: string;
+  warehouse?: WarehouseType;
+  level?: LevelType;
   version?: number;
 }

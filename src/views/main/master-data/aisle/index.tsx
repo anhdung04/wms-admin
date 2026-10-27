@@ -114,7 +114,10 @@ const AisleView = () => {
       dataIndex: 'zoneId',
       key: 'zoneId',
       ellipsis: true,
-      render: (zoneId: string) => zoneNameById.get(zoneId) || zoneId,
+      render: (_value, record) =>
+        record.zone
+          ? `${record.zone.code} - ${record.zone.name}`
+          : zoneNameById.get(record.zoneId) || '—',
     },
     {
       title: t('masterData.aisle.fields.code'),

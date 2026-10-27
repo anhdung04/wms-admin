@@ -1,4 +1,5 @@
 import type { IPageRequest, IPrimaryBaseEntity } from '../@common';
+import type { RackType } from '../rack/types';
 import type { WarehouseStatusType } from '../warehouse/types';
 
 export interface CreateLevelReq {
@@ -24,5 +25,6 @@ export interface LevelType extends IPrimaryBaseEntity {
   code: string;
   rackId: string;
   status: WarehouseStatusType;
+  rack?: RackType;
   version?: number;
 }

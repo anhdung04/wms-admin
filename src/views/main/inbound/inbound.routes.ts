@@ -22,6 +22,7 @@ const inboundRoutes: AppRouteRecordRaw[] = [
         index: true,
         Component: InboundView,
         handle: {
+          keepAlive: false,
           title: $t('common.menu.inbound'),
           icon: createElement(ImportOutlined),
         },

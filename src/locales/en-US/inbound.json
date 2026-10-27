@@ -52,7 +52,21 @@
     "targetLocation": "Target location",
     "discrepancyNote": "Discrepancy note / Reason",
     "maxReceivable": "Max receivable",
-    "overReceive": "Over-receive"
+    "overReceive": "Over-receive",
+    "qcMode": "QC Mode",
+    "qcModeFull": "Full LPN",
+    "qcModeSplit": "Split by quantity",
+    "passQty": "Passed quantity (PASS)",
+    "failQty": "Failed quantity (FAIL)",
+    "damageQty": "Damaged quantity (DAMAGE)",
+    "totalAllocated": "Total allocated",
+    "remainingQty": "Remaining",
+    "fillRemaining": "Fill remaining into Pass",
+    "lpnQuantity": "Total LPN quantity",
+    "failNote": "Failure reason",
+    "damageNote": "Damage reason",
+    "allPass": "All Pass",
+    "allFail": "All Fail"
   },
   "placeholders": {
     "referenceNumber": "Optional reference number",
@@ -142,7 +156,9 @@
     "discrepancyNoteRequired": "Discrepancy note is required when receiving over planned quantity",
     "lpnIdRequired": "LPN ID is required",
     "qcResultRequired": "QC result is required",
-    "locationRequired": "Target location is required"
+    "locationRequired": "Target location is required",
+    "qcQuantityMismatch": "Total allocated quantity ({{allocated}}) must equal LPN quantity ({{total}})",
+    "qcQuantityMinOne": "Please enter at least one quantity greater than 0"
   },
   "messages": {
     "createSuccess": "Inbound order created",

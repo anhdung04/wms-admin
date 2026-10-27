@@ -52,7 +52,21 @@
     "targetLocation": "Vị trí đích",
     "discrepancyNote": "Lý do / Giải trình sai lệch",
     "maxReceivable": "Tối đa có thể nhận",
-    "overReceive": "Nhận vượt kế hoạch"
+    "overReceive": "Nhận vượt kế hoạch",
+    "qcMode": "Chế độ kiểm tra",
+    "qcModeFull": "Đánh giá cả LPN",
+    "qcModeSplit": "Phân loại theo số lượng",
+    "passQty": "Số lượng Đạt (PASS)",
+    "failQty": "Số lượng Không đạt (FAIL)",
+    "damageQty": "Số lượng Hư hỏng (DAMAGE)",
+    "totalAllocated": "Đã phân loại",
+    "remainingQty": "Còn lại",
+    "fillRemaining": "Điền vào Đạt",
+    "lpnQuantity": "Tổng số lượng LPN",
+    "failNote": "Lý do không đạt",
+    "damageNote": "Lý do hư hỏng",
+    "allPass": "Tất cả Đạt",
+    "allFail": "Tất cả Không đạt"
   },
   "placeholders": {
     "referenceNumber": "Số tham chiếu (tuỳ chọn)",
@@ -142,7 +156,9 @@
     "discrepancyNoteRequired": "Vui lòng nhập giải trình sai lệch khi nhận vượt kế hoạch",
     "lpnIdRequired": "Vui lòng nhập mã LPN",
     "qcResultRequired": "Vui lòng chọn kết quả QC",
-    "locationRequired": "Vui lòng chọn vị trí đích"
+    "locationRequired": "Vui lòng chọn vị trí đích",
+    "qcQuantityMismatch": "Tổng số lượng phân loại ({{allocated}}) phải bằng tổng số lượng LPN ({{total}})",
+    "qcQuantityMinOne": "Vui lòng nhập ít nhất một số lượng kiểm tra lớn hơn 0"
   },
   "messages": {
     "createSuccess": "Tạo phiếu nhập thành công",

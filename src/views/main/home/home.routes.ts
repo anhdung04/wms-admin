@@ -22,6 +22,7 @@ const routes: AppRouteRecordRaw[] = [
         index: true,
         Component: Home,
         handle: {
+          keepAlive: false,
           title: $t('common.menu.home'),
           icon: createElement(HomeOutlined),
         },

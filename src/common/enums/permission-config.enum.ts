@@ -113,10 +113,34 @@ export namespace NSPermissionConfig {
       UPDATE: 'SETTING_CARRIER.UPDATE',
       DELETE: 'SETTING_CARRIER.DELETE',
     },
+    // Xuất kho
+    OUTBOUND: {
+      VIEW: 'OUTBOUND.VIEW',
+      CREATE: 'OUTBOUND.CREATE',
+      ALLOCATE: 'OUTBOUND.ALLOCATE',
+      PICK: 'OUTBOUND.PICK',
+      PACK: 'OUTBOUND.PACK',
+      SHIP: 'OUTBOUND.SHIP',
+      REVERSE: 'OUTBOUND.REVERSE',
+      CANCEL: 'OUTBOUND.CANCEL',
+      HANDOVER: 'OUTBOUND.HANDOVER',
+      WAVE: 'OUTBOUND.WAVE',
+    },
+
+    // Kiểm kê kho
+    CYCLE_COUNT: {
+      VIEW: 'CYCLE_COUNT.VIEW',
+      CREATE: 'CYCLE_COUNT.CREATE',
+      COUNT: 'CYCLE_COUNT.COUNT',
+      COMPLETE: 'CYCLE_COUNT.COMPLETE',
+      CANCEL: 'CYCLE_COUNT.CANCEL',
+    },
   } as const;
 
   export const PERMISSION_MODULE_LABELS: Record<keyof typeof PERMISSION_CODES, string> = {
     INBOUND: 'Phiếu nhận hàng (Nhập kho)',
+    OUTBOUND: 'Phiếu xuất hàng (Xuất kho)',
+    CYCLE_COUNT: 'Kiểm kê kho (Cycle Count)',
     SETTING_WAREHOUSE: 'Quản lý Kho hàng',
     SETTING_ZONE: 'Quản lý Khu vực (Zone)',
     SETTING_AISLE: 'Quản lý Dãy (Aisle)',
@@ -135,6 +159,9 @@ export namespace NSPermissionConfig {
   export const ROUTE_PERMISSION_MAP: Record<string, keyof typeof PERMISSION_CODES> = {
     // Nhập kho
     '/inbound': 'INBOUND',
+
+    // Xuất kho
+    '/outbound': 'OUTBOUND',
 
     // Dữ liệu chủ
     '/master-data/warehouse': 'SETTING_WAREHOUSE',

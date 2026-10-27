@@ -1,4 +1,5 @@
 import type { IPageRequest, IPrimaryBaseEntity } from '../@common';
+import type { AisleType } from '../aisle/types';
 import type { WarehouseStatusType } from '../warehouse/types';
 
 export interface CreateRackReq {
@@ -24,5 +25,6 @@ export interface RackType extends IPrimaryBaseEntity {
   code: string;
   aisleId: string;
   status: WarehouseStatusType;
+  aisle?: AisleType;
   version?: number;
 }

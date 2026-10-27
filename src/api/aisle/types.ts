@@ -1,5 +1,6 @@
 import type { IPageRequest, IPrimaryBaseEntity } from '../@common';
 import type { WarehouseStatusType } from '../warehouse/types';
+import type { ZoneType } from '../zone/types';
 
 export interface CreateAisleReq {
   name: string;
@@ -24,5 +25,6 @@ export interface AisleType extends IPrimaryBaseEntity {
   code: string;
   zoneId: string;
   status: WarehouseStatusType;
+  zone?: ZoneType;
   version?: number;
 }

@@ -160,15 +160,20 @@ const ProductView = () => {
       dataIndex: 'baseUomId',
       key: 'baseUomId',
       width: 140,
-      render: (baseUomId: string) => uomNameById.get(baseUomId) || baseUomId,
+      render: (_value, record) =>
+        record.baseUom
+          ? `${record.baseUom.abbreviation} - ${record.baseUom.name}`
+          : uomNameById.get(record.baseUomId) || '—',
     },
     {
       title: t('masterData.product.fields.category'),
       dataIndex: 'categoryId',
       key: 'categoryId',
       ellipsis: true,
-      render: (categoryId?: string | null) =>
-        categoryId ? categoryNameById.get(categoryId) || categoryId : '—',
+      render: (_value, record) =>
+        record.category
+          ? record.category.name
+          : (record.categoryId ? categoryNameById.get(record.categoryId) || '—' : '—'),
     },
     {
       title: t('common.action'),

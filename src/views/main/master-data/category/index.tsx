@@ -120,7 +120,10 @@ const CategoryView = () => {
       dataIndex: 'parentId',
       key: 'parentId',
       ellipsis: true,
-      render: (parentId?: string | null) => (parentId ? parentNameById.get(parentId) || parentId : '—'),
+      render: (_value, record) =>
+        record.parent
+          ? record.parent.name
+          : (record.parentId ? parentNameById.get(record.parentId) || '—' : '—'),
     },
     {
       title: t('common.action'),

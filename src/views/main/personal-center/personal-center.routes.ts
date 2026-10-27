@@ -27,6 +27,7 @@ const routes: AppRouteRecordRaw[] = [
         path: PERSONAL_CENTER_MY_PROFILE_PATH,
         Component: MyProfile,
         handle: {
+          keepAlive: false,
           title: $t('common.menu.profile'),
           icon: createElement(ProfileIcon),
         },
@@ -35,6 +36,7 @@ const routes: AppRouteRecordRaw[] = [
         path: PERSONAL_CENTER_SETTINGS_PATH,
         Component: Settings,
         handle: {
+          keepAlive: false,
           title: $t('common.menu.settings'),
           icon: createElement(UserSettingsIcon),
         },

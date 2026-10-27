@@ -68,8 +68,9 @@ export default function LayoutTabbar() {
         hash: '',
       };
       navigate(key + historyState.search + historyState.hash);
+      setIsRefresh(true);
     },
-    [openTabs],
+    [openTabs, navigate, setIsRefresh],
   );
 
   /**

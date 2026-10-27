@@ -114,7 +114,10 @@ const RackView = () => {
       dataIndex: 'aisleId',
       key: 'aisleId',
       ellipsis: true,
-      render: (aisleId: string) => aisleNameById.get(aisleId) || aisleId,
+      render: (_value, record) =>
+        record.aisle
+          ? `${record.aisle.code} - ${record.aisle.name}`
+          : aisleNameById.get(record.aisleId) || '—',
     },
     {
       title: t('masterData.rack.fields.code'),

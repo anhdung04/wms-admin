@@ -1,0 +1,176 @@
+{
+  "title": "Outbound",
+  "createTitle": "Create Outbound Order",
+  "detailTitle": "Outbound Order Details",
+  "allocateTitle": "Allocate Stock",
+  "pickTitle": "Confirm Pick",
+  "packTitle": "Pack Items",
+  "shipTitle": "Ship Outbound",
+  "reverseShipTitle": "Reverse Shipped Container",
+  "status": {
+    "PENDING": "Pending Allocation",
+    "ALLOCATED": "Allocated",
+    "PARTIALLY_ALLOCATED": "Partially Allocated",
+    "BACKORDER": "Backorder",
+    "PICKED": "Picked",
+    "PACKED": "Packed",
+    "SHIPPED": "Shipped",
+    "COMPLETED": "Completed",
+    "CANCELLED": "Cancelled"
+  },
+  "allocationLogic": {
+    "FIFO": "First In First Out (FIFO)",
+    "FEFO": "First Expired First Out (FEFO)"
+  },
+  "shortPickAction": {
+    "REALLOCATE": "Reallocate from another location",
+    "BACKORDER": "Record shortfall as Backorder"
+  },
+  "fields": {
+    "referenceNumber": "Reference No. / SO",
+    "warehouse": "Warehouse",
+    "customer": "Customer",
+    "carrier": "Carrier",
+    "trackingNumber": "Tracking Number",
+    "status": "Status",
+    "requestedShipDate": "Requested Ship Date",
+    "shippedDate": "Shipped Date",
+    "note": "Note",
+    "items": "Items List",
+    "product": "Product",
+    "uom": "UOM",
+    "requestedQuantity": "Req Qty",
+    "allocatedQuantity": "Allocated Qty",
+    "pickedQuantity": "Picked Qty",
+    "shippedQuantity": "Shipped Qty",
+    "backorderQuantity": "Backorder Qty",
+    "quantity": "Quantity",
+    "strategy": "Allocation Strategy",
+    "allowPartial": "Allow partial allocation",
+    "stagingLocation": "Staging Location",
+    "onShortAction": "Short-pick action",
+    "packageCount": "Package Count",
+    "batchNumber": "Batch Number",
+    "expiryDate": "Expiry Date",
+    "outboundInfo": "Outbound Information",
+    "progress": "Progress",
+    "lineItem": "Line Item",
+    "remainingToPick": "Remaining to Pick",
+    "reason": "Return Reason",
+    "pickMode": "Pick Mode",
+    "fullPick": "Full Pick (All Allocations)",
+    "shortPick": "Short Pick (Line / Location Specific)",
+    "selectAllocation": "Select Allocation Line",
+    "allocatedQty": "Allocated Qty",
+    "actualPickQty": "Actual Pick Qty",
+    "shortfallNotice": "Shortfall: {{qty}} items less than allocated"
+  },
+  "placeholders": {
+    "referenceNumber": "Reference number (auto-generated if empty)",
+    "warehouse": "Select warehouse",
+    "customer": "Select customer",
+    "carrier": "Select carrier",
+    "trackingNumber": "Enter tracking number",
+    "product": "Select product",
+    "uom": "Select UOM",
+    "quantity": "Enter quantity",
+    "stagingLocation": "Select staging location (or leave empty for default)",
+    "note": "Enter notes for outbound order",
+    "batchNumber": "Enter batch number (optional)",
+    "reason": "Enter return reason"
+  },
+  "actions": {
+    "create": "Create Outbound",
+    "allocate": "Allocate Stock",
+    "deallocate": "Deallocate",
+    "pick": "Pick",
+    "pack": "Pack",
+    "ship": "Ship",
+    "cancel": "Cancel Order",
+    "print": "Print Slip",
+    "addLine": "Add Item",
+    "submit": "Confirm",
+    "close": "Close"
+  },
+  "summary": {
+    "total": "Total Orders",
+    "pending": "Pending",
+    "allocated": "Allocated",
+    "picked": "Picked",
+    "packed": "Packed",
+    "shipped": "Shipped",
+    "cancelled": "Cancelled"
+  },
+  "confirm": {
+    "cancel": "Are you sure you want to cancel this outbound order? Allocated inventory will be released.",
+    "deallocate": "Are you sure you want to deallocate stock for this order?"
+  },
+  "validation": {
+    "warehouseRequired": "Please select a warehouse",
+    "itemsRequired": "Please add at least one line item",
+    "productRequired": "Please select a product",
+    "uomRequired": "Please select a unit of measure",
+    "quantityRequired": "Please enter a quantity",
+    "quantityPositive": "Quantity must be greater than 0"
+  },
+  "messages": {
+    "createSuccess": "Outbound order created successfully",
+    "createError": "Failed to create outbound order",
+    "loadDetailError": "Failed to load outbound details",
+    "allocateSuccess": "Stock allocated successfully",
+    "allocateError": "Failed to allocate stock",
+    "deallocateSuccess": "Stock deallocated successfully",
+    "deallocateError": "Failed to deallocate stock",
+    "pickSuccess": "Pick confirmed successfully",
+    "pickError": "Failed to confirm pick",
+    "packSuccess": "Packed successfully",
+    "packError": "Failed to pack",
+    "shipSuccess": "Shipped successfully",
+    "shipError": "Failed to ship",
+    "cancelSuccess": "Outbound order cancelled",
+    "cancelError": "Failed to cancel order"
+  },
+  "wave": {
+    "title": "Wave Picking",
+    "tabOutbound": "Outbound Orders",
+    "tabWave": "Wave Picking",
+    "createTitle": "Create Wave (Batch Orders)",
+    "detailTitle": "Wave Details",
+    "status": {
+      "CREATED": "Created",
+      "RELEASED": "Picking (Released)",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    },
+    "pickTaskStatus": {
+      "PENDING": "Pending",
+      "COMPLETED": "Completed",
+      "SHORT_PICKED": "Short Picked",
+      "CANCELLED": "Cancelled"
+    },
+    "fields": {
+      "code": "Wave Code",
+      "outboundCount": "Outbounds Count",
+      "taskCount": "Tasks Count",
+      "releasedAt": "Released At",
+      "completedAt": "Completed At",
+      "tasks": "Pick Tasks",
+      "fromLocation": "From Location",
+      "toLocation": "To Location (Staging)",
+      "assignee": "Picker",
+      "releaseNow": "Release wave immediately after creation"
+    },
+    "actions": {
+      "createWave": "Batch Wave",
+      "release": "Release Wave",
+      "complete": "Complete Wave",
+      "cancel": "Cancel Wave"
+    },
+    "messages": {
+      "createSuccess": "Wave created successfully",
+      "releaseSuccess": "Wave released successfully",
+      "completeSuccess": "Wave completed successfully",
+      "cancelSuccess": "Wave cancelled successfully"
+    }
+  }
+}

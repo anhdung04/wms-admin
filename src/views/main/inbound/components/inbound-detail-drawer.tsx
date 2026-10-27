@@ -6,7 +6,7 @@ import {
   SafetyCertificateOutlined,
   SwapOutlined,
 } from '@ant-design/icons';
-import { Button, Descriptions, Drawer, Space, Table, Tag, message } from 'antd';
+import { Button, Descriptions, Drawer, Space, Table, Tag, Typography, message } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -39,6 +39,13 @@ const statusColor: Record<string, string> = {
   [InboundStatus.PUTAWAY]: 'orange',
   [InboundStatus.COMPLETED]: 'success',
   [InboundStatus.CANCELLED]: 'error',
+};
+
+const qcStatusColor: Record<string, string> = {
+  [QcStatus.PENDING]: 'processing',
+  [QcStatus.PASSED]: 'success',
+  [QcStatus.FAILED]: 'error',
+  [QcStatus.DAMAGED]: 'warning',
 };
 
 export const InboundDetailDrawer = ({
@@ -101,6 +108,7 @@ export const InboundDetailDrawer = ({
       setDetail(updated);
       message.success(t('inbound.messages.startReceivingSuccess'));
       onUpdated?.();
+      void loadDetail();
     } catch (error: unknown) {
       const err = error as { message?: string };
       message.error(err?.message || t('inbound.messages.startReceivingError'));
@@ -138,12 +146,12 @@ export const InboundDetailDrawer = ({
       title: t('inbound.fields.product'),
       key: 'product',
       render: (_: unknown, row) =>
-        row.product ? `${row.product.sku} - ${row.product.name}` : row.productId,
+        row.product ? `${row.product.sku} - ${row.product.name}` : '—',
     },
     {
       title: t('inbound.fields.uom'),
       key: 'uom',
-      render: (_: unknown, row) => row.uom?.abbreviation || row.uom?.name || row.uomId,
+      render: (_: unknown, row) => row.uom?.abbreviation || row.uom?.name || '—',
     },
     {
       title: t('inbound.fields.plannedQuantity'),
@@ -198,7 +206,7 @@ export const InboundDetailDrawer = ({
     {
       title: t('inbound.fields.lpnNumber'),
       key: 'lpnNumber',
-      render: (_: unknown, row) => row.lpn?.lpnNumber ?? row.lpnId.slice(0, 8),
+      render: (_: unknown, row) => row.lpn?.lpnNumber ?? '—',
     },
     {
       title: t('inbound.fields.product'),
@@ -206,7 +214,7 @@ export const InboundDetailDrawer = ({
       render: (_: unknown, row) =>
         row.inboundItem?.product
           ? `${row.inboundItem.product.sku} - ${row.inboundItem.product.name}`
-          : row.inboundItemId,
+          : '—',
     },
     {
       title: t('inbound.fields.quantity'),
@@ -217,14 +225,16 @@ export const InboundDetailDrawer = ({
       title: t('inbound.fields.fromLocation'),
       key: 'fromLocation',
       render: (_: unknown, row) =>
-        row.fromLocation ? `${row.fromLocation.code} - ${row.fromLocation.name}` : row.fromLocationId,
+        row.fromLocation ? `${row.fromLocation.code} - ${row.fromLocation.name}` : '—',
     },
     {
       title: t('inbound.fields.qcStatusLabel'),
       dataIndex: 'qcStatus',
       key: 'qcStatus',
       render: (value: string) => (
-        <Tag>{t(`inbound.qcStatus.${value}`, { defaultValue: value })}</Tag>
+        <Tag color={qcStatusColor[value] ?? 'default'}>
+          {t(`inbound.qcStatus.${value}`, { defaultValue: value })}
+        </Tag>
       ),
     },
     {
@@ -232,30 +242,55 @@ export const InboundDetailDrawer = ({
       dataIndex: 'status',
       key: 'status',
       render: (value: string) => (
-        <Tag color={value === PutawayTaskStatus.COMPLETED ? 'success' : 'default'}>
+        <Tag
+          color={
+            value === PutawayTaskStatus.COMPLETED
+              ? 'success'
+              : value === PutawayTaskStatus.CANCELLED
+              ? 'error'
+              : 'default'
+          }
+        >
           {t(`inbound.putawayTaskStatus.${value}`, { defaultValue: value })}
         </Tag>
       ),
     },
     {
+      title: t('inbound.fields.note'),
+      dataIndex: 'qcNote',
+      key: 'qcNote',
+      render: (value: string | null | undefined) =>
+        value ? <Typography.Text type="secondary">{value}</Typography.Text> : '-',
+    },
+    {
       title: t('inbound.fields.action'),
       key: 'action',
-      render: (_: unknown, row) => (
-        <Space size="small">
-          {permissions.qc && row.qcStatus === QcStatus.PENDING && (
-            <Button size="small" type="link" onClick={() => openQcModal(row.lpnId)}>
-              {t('inbound.actions.qc')}
-            </Button>
-          )}
-          {permissions.putaway &&
-            row.qcStatus === QcStatus.PASSED &&
-            row.status === PutawayTaskStatus.PENDING && (
+      render: (_: unknown, row) => {
+        const canQcTask = permissions.qc && row.qcStatus === QcStatus.PENDING;
+        const canPutawayTask =
+          permissions.putaway &&
+          row.qcStatus === QcStatus.PASSED &&
+          row.status === PutawayTaskStatus.PENDING;
+
+        if (!canQcTask && !canPutawayTask) {
+          return <Typography.Text type="secondary">-</Typography.Text>;
+        }
+
+        return (
+          <Space size="small">
+            {canQcTask && (
+              <Button size="small" type="link" onClick={() => openQcModal(row.lpnId)}>
+                {t('inbound.actions.qc')}
+              </Button>
+            )}
+            {canPutawayTask && (
               <Button size="small" type="link" onClick={() => openPutawayModal(row.lpnId)}>
                 {t('inbound.actions.putaway')}
               </Button>
             )}
-        </Space>
-      ),
+          </Space>
+        );
+      },
     },
   ];
 

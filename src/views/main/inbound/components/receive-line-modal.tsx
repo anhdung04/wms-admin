@@ -1,4 +1,4 @@
-import { SaveOutlined, WarningOutlined } from '@ant-design/icons';
+import { InfoCircleOutlined, SaveOutlined, WarningOutlined } from '@ant-design/icons';
 import {
   Alert,
   Button,
@@ -13,7 +13,7 @@ import {
 } from 'antd';
 import { useForm } from 'antd/es/form/Form';
 import dayjs from 'dayjs';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { inboundApi } from '~/api/inbound';
 import type { InboundItemType, InboundType } from '~/api/inbound/types';
@@ -48,19 +48,34 @@ export const ReceiveLineModal = ({
   const [form] = useForm();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [stagingLocations, setStagingLocations] = useState<LocationType[]>([]);
+  const [items, setItems] = useState<InboundItemType[]>(inbound?.items ?? []);
 
-  const pendingItems =
-    inbound?.items?.filter(
-      item =>
-        item.receivedQuantity < maxReceivableQuantity(item.plannedQuantity),
-    ) ?? [];
+  useEffect(() => {
+    if (inbound?.items && inbound.items.length > 0) {
+      setItems(inbound.items);
+    }
+  }, [inbound?.items]);
+
+  const pendingItems = useMemo(
+    () =>
+      items.filter(
+        item =>
+          Number(item.receivedQuantity) <
+          maxReceivableQuantity(Number(item.plannedQuantity)),
+      ),
+    [items],
+  );
 
   const selectedItemId = Form.useWatch('inboundItemId', form);
   const quantityValue = Form.useWatch('quantity', form);
 
-  const selectedItem = inbound?.items?.find(row => row.id === selectedItemId);
-  const plannedQty = selectedItem?.plannedQuantity ?? 0;
-  const receivedQty = selectedItem?.receivedQuantity ?? 0;
+  const selectedItem = useMemo(
+    () => items.find(row => row.id === selectedItemId),
+    [items, selectedItemId],
+  );
+
+  const plannedQty = Number(selectedItem?.plannedQuantity ?? 0);
+  const receivedQty = Number(selectedItem?.receivedQuantity ?? 0);
   const maxAllowed = maxReceivableQuantity(plannedQty);
   const maxCanReceive = Math.max(0, maxAllowed - receivedQty);
   const remainingPlanned = Math.max(0, plannedQty - receivedQty);
@@ -77,14 +92,33 @@ export const ReceiveLineModal = ({
   useEffect(() => {
     if (!open || !inbound) return;
     form.resetFields();
-    const pending =
-      inbound.items?.filter(
+
+    const applyPending = (candidateItems: InboundItemType[]) => {
+      const pending = candidateItems.filter(
         item =>
-          item.receivedQuantity < maxReceivableQuantity(item.plannedQuantity),
-      ) ?? [];
-    if (pending.length === 1) {
-      form.setFieldsValue({ inboundItemId: pending[0].id });
+          Number(item.receivedQuantity) <
+          maxReceivableQuantity(Number(item.plannedQuantity)),
+      );
+      if (pending.length === 1) {
+        form.setFieldsValue({ inboundItemId: pending[0].id });
+      }
+    };
+
+    if (!inbound.items || inbound.items.length === 0) {
+      inboundApi
+        .detail(inbound.id)
+        .then(full => {
+          if (full.items && full.items.length > 0) {
+            setItems(full.items);
+            applyPending(full.items);
+          }
+        })
+        .catch(() => {});
+    } else {
+      setItems(inbound.items);
+      applyPending(inbound.items);
     }
+
     locationApi
       .getOptions({
         warehouseId: inbound.warehouseId,
@@ -147,6 +181,7 @@ export const ReceiveLineModal = ({
             type="primary"
             icon={<SaveOutlined />}
             loading={isSubmitting}
+            disabled={pendingItems.length === 0}
             onClick={() => form.submit()}
           >
             {t('inbound.actions.receive')}
@@ -155,6 +190,28 @@ export const ReceiveLineModal = ({
       }
     >
       <Form form={form} layout="vertical" onFinish={handleSubmit}>
+        {items.length === 0 ? (
+          <Alert
+            type="warning"
+            showIcon
+            icon={<WarningOutlined />}
+            style={{ marginBottom: 16 }}
+            message={t('inbound.hints.noLinesInInbound', {
+              defaultValue: 'Phiếu nhập chưa có dòng hàng nào',
+            })}
+          />
+        ) : pendingItems.length === 0 ? (
+          <Alert
+            type="info"
+            showIcon
+            icon={<InfoCircleOutlined />}
+            style={{ marginBottom: 16 }}
+            message={t('inbound.hints.allLinesReceived', {
+              defaultValue: 'Tất cả các dòng hàng đã được nhận đủ số lượng kế hoạch',
+            })}
+          />
+        ) : null}
+
         <Form.Item
           name="inboundItemId"
           label={t('inbound.fields.lineItem')}
@@ -163,9 +220,12 @@ export const ReceiveLineModal = ({
           ]}
         >
           <Select
+            showSearch
+            optionFilterProp="label"
+            placeholder={t('inbound.placeholders.selectLine', { defaultValue: 'Chọn dòng hàng' })}
             options={pendingItems.map((item: InboundItemType) => {
-              const itemMax = maxReceivableQuantity(item.plannedQuantity);
-              const isOver = item.receivedQuantity >= item.plannedQuantity;
+              const itemMax = maxReceivableQuantity(Number(item.plannedQuantity));
+              const isOver = Number(item.receivedQuantity) >= Number(item.plannedQuantity);
               return {
                 value: item.id,
                 label: `${item.product?.sku ?? item.productId} - ${item.product?.name ?? ''} (${item.receivedQuantity}/${item.plannedQuantity}${isOver ? ` - Max: ${itemMax}` : ''})`,
@@ -183,23 +243,22 @@ export const ReceiveLineModal = ({
                 <span>
                   {t('inbound.fields.plannedQuantity')}
 :
-{' '}
-                  <b>{plannedQty}</b>
+<b>{plannedQty}</b>
 {' '}
 |
-{t('inbound.fields.receivedQuantity')}
+{' '}
+                  {t('inbound.fields.receivedQuantity')}
 :
-{' '}
-                  <b>{receivedQty}</b>
+<b>{receivedQty}</b>
 {' '}
 |
-{t('inbound.fields.maxReceivable')}
+{' '}
+                  {t('inbound.fields.maxReceivable')}
 {' '}
 (+
 {INBOUND_OVER_RECEIVE_TOLERANCE_PERCENT}
 %):
-{' '}
-                  <b>{maxAllowed}</b>
+<b>{maxAllowed}</b>
                 </span>
               </div>
             ) : undefined
@@ -218,10 +277,10 @@ export const ReceiveLineModal = ({
                 const itemId = form.getFieldValue('inboundItemId') as
                   | string
                   | undefined;
-                const item = inbound?.items?.find(row => row.id === itemId);
+                const item = items.find(row => row.id === itemId);
                 if (!item) return;
-                const itemMax = maxReceivableQuantity(item.plannedQuantity);
-                const allowed = itemMax - item.receivedQuantity;
+                const itemMax = maxReceivableQuantity(Number(item.plannedQuantity));
+                const allowed = itemMax - Number(item.receivedQuantity);
                 if (value > allowed) {
                   throw new Error(
                     t('inbound.validation.quantityExceedsTolerance', {

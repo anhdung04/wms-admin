@@ -3,4 +3,5 @@ export const MAIN_MENU_ORDER = {
   MASTER_DATA: 20,
   INVENTORY: 30,
   INBOUND: 40,
+  OUTBOUND: 50,
 };
